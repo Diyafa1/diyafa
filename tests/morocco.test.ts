@@ -19,7 +19,9 @@ describe("Morocco", () => {
     expect(found.map((x) => x.id)).toContain(l.id);
     expect(parseSearch({ city: "PARIS" }).city).toBeUndefined();
   });
-  it("long-term rents are shown in euros everywhere", () => {
-    expect(formatListingPrice({ type: "LONG_TERM" }, 1200000, "fr")).toContain("€");
+  it("long-term: riyals in Saudi Arabia, euros in Morocco; short stays always euros", () => {
+    expect(formatListingPrice({ type: "LONG_TERM", city: "MARRAKECH" }, 1200000, "fr")).toContain("€");
+    expect(formatListingPrice({ type: "LONG_TERM", city: "MAKKAH" }, 1200000, "fr")).toContain("SAR");
+    expect(formatListingPrice({ type: "SHORT_STAY", city: "MAKKAH" }, 1200000, "fr")).toContain("€");
   });
 });

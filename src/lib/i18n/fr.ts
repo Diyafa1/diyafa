@@ -515,7 +515,7 @@ export const fr: Dict = {
   "admin.incompletePhotos": "Impossible de publier : l'annonce n'a aucune photo.",
   "admin.incompletePrice": "Impossible de publier : le prix est manquant (par nuit, ou par mois pour la longue durée).",
   "admin.incompleteBeds": "Impossible de publier : aucun lit n'a été ajouté.",
-  "lf.pricePerYear": "Loyer par an (€)",
+  "lf.pricePerYear": "Loyer par an (en riyals SAR pour Makkah et Médine, en € pour le Maroc)",
   "listing.perYear": "/ an",
   "lt.yearly": "Location à l'année",
   "lf.ownerPhone": "Numéro WhatsApp du propriétaire",

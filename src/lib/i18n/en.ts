@@ -514,7 +514,7 @@ export const en = {
   "admin.incompletePhotos": "Cannot publish: the listing has no photo.",
   "admin.incompletePrice": "Cannot publish: the price is missing (per night, or per month for long-term).",
   "admin.incompleteBeds": "Cannot publish: no bed has been added.",
-  "lf.pricePerYear": "Yearly rent (€)",
+  "lf.pricePerYear": "Yearly rent (in SAR riyals for Makkah and Madinah, in € for Morocco)",
   "listing.perYear": "/ year",
   "lt.yearly": "Yearly rental",
   "lf.ownerPhone": "Property owner's WhatsApp number",

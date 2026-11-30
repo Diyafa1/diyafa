@@ -515,7 +515,7 @@ export const ar: Dict = {
   "admin.incompletePhotos": "لا يمكن النشر: الإعلان بدون صور.",
   "admin.incompletePrice": "لا يمكن النشر: السعر غير محدد (لليلة، أو للشهر في الإيجار الطويل).",
   "admin.incompleteBeds": "لا يمكن النشر: لم تتم إضافة أي سرير.",
-  "lf.pricePerYear": "الإيجار السنوي (€)",
+  "lf.pricePerYear": "الإيجار السنوي (بالريال السعودي لمكة والمدينة، وباليورو للمغرب)",
   "listing.perYear": "/ سنة",
   "lt.yearly": "إيجار سنوي",
   "lf.ownerPhone": "رقم واتساب مالك العقار",
