@@ -5,19 +5,19 @@ const city = (id: string, slug: string, name: L3, lat: number, lng: number, near
   id, slug, name, ref: { lat, lng }, refKind: "center", fullOnline: true, longTermCurrency: "EUR", aliases, seo: { near, why },
 });
 
-/** Demo brand shown to prospective clients (white label). Fake content only. */
-export const darna: BrandConfig = {
-  id: "darna",
-  name: { fr: "Darna", en: "Darna", ar: "دارنا" },
-  logoLetter: "د",
-  tagline: { fr: "Votre maison, où que vous alliez", en: "Your home, wherever you go", ar: "بيتك أينما ذهبت" },
+/** Demo brand shown to prospective clients (white label). Fake content only — set DEMO_MODE=1 on its Vercel project. */
+export const demo: BrandConfig = {
+  id: "demo",
+  name: { fr: "DemoTestImmo", en: "DemoTestImmo", ar: "DemoTestImmo" },
+  logoLetter: "D",
+  tagline: { fr: "Votre logement idéal, où que vous alliez", en: "Your ideal stay, wherever you go", ar: "سكنك المثالي أينما ذهبت" },
   colors: { brand: "#b5532e", brandDark: "#8f3f22", brand50: "#fbf1ec", brand100: "#f3ddd2" },
-  siteUrl: "https://darna-demo.vercel.app",
-  emailFrom: "Darna <onboarding@resend.dev>",
+  siteUrl: "https://demotestimmo.vercel.app",
+  emailFrom: "DemoTestImmo <onboarding@resend.dev>",
   whatsapp: "+32465994502",
   locales: ["fr", "en", "ar"],
   features: { sharedBeds: true, longTerm: true, islamicReminders: false },
-  iconsDir: "/brands/darna",
+  iconsDir: "/brands/demo",
   texts: withGenericTexts({
     fr: { "home.subtitle": "Appartements, villas, riads et chambres chez des hôtes vérifiés, au Maroc, en Algérie, en Tunisie et à Dubaï." },
     en: { "home.subtitle": "Apartments, villas, riads and rooms from verified hosts in Morocco, Algeria, Tunisia and Dubai." },

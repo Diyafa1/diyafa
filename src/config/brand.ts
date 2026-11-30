@@ -1,11 +1,11 @@
 import { diyafa } from "./brands/diyafa";
-import { darna } from "./brands/darna";
+import { demo } from "./brands/demo";
 import type { BrandConfig } from "./brands/types";
 
 export type { BrandConfig, CityConfig, CountryConfig, L3 } from "./brands/types";
 
 /** Every client of the white-label platform. Add a new one here and set NEXT_PUBLIC_BRAND=<id> on its Vercel project. */
-export const BRANDS: Record<string, BrandConfig> = { diyafa, darna };
+export const BRANDS: Record<string, BrandConfig> = { diyafa, demo };
 
 /** The brand of THIS deployment (Al-Diyafa when nothing is set). */
 export const BRAND: BrandConfig = BRANDS[(process.env.NEXT_PUBLIC_BRAND ?? "").trim()] ?? diyafa;

@@ -277,4 +277,5 @@ Priorités, dans l'ordre :
 - Une seule base de code, plusieurs marques : `src/config/brands/<id>.ts` (nom, logo, couleurs, villes/pays, options, textes) ; la marque d'un déploiement = variable **NEXT_PUBLIC_BRAND** (défaut `diyafa`). Liste des marques : `src/config/brand.ts` (BRANDS).
 - `brandify()` remplace « Al-Diyafa / الضيافة » par le nom de la marque dans les textes, e-mails, pages ; couleurs injectées en variables CSS ; icônes dans `BRAND.iconsDir`.
 - Villes = texte (`Listing.city`), définies par marque ; page automatique `/[city]` (slug). `GENERIC_TEXTS` : textes neutres (sans Haram ni rappel religieux) pour les marques sans Makkah/Médine.
-- Démo : marque **Darna** (`darna.ts`) : Maroc, Algérie, Tunisie, Dubaï, couleur terracotta, paiement complet en ligne.
+- Démo : marque **DemoTestImmo** (`demo.ts`, NEXT_PUBLIC_BRAND=demo) : Maroc, Algérie, Tunisie, Dubaï, couleur terracotta, paiement complet en ligne.
+- **Démo DemoTestImmo** : `NEXT_PUBLIC_BRAND=demo` + `DEMO_MODE=1`. Page /login : comptes admin@demo.com, hote@demo.com, client@demo.com (mot de passe 123456) + bouton « Remplir / réinitialiser la démo » (`lib/demo-seed.ts` : efface tout, crée 8 hôtes, 45 clients, ~21 annonces avec vraies photos Unsplash dans `public/demo/photos`, ~750 réservations sur 6 mois, avis, versements). Bandeau « Site de démonstration ». Jamais actif sur Al-Diyafa.

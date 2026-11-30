@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { CITIES, cityName } from "@/lib/cities";
 import { Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 import type { ListingType, Role } from "@prisma/client";
@@ -173,10 +174,10 @@ export async function createDemoListingAction() {
   }
   const listing = await db.listing.create({
     data: {
-      hostId: host.id, type: "SHORT_STAY", city: "MADINAH", status: "APPROVED",
+      hostId: host.id, type: "SHORT_STAY", city: CITIES.includes("MADINAH") ? "MADINAH" : CITIES[0], status: "APPROVED",
       title: "Appartement test – Médine (à supprimer)",
       description: "Annonce de test créée depuis l'espace admin pour essayer les réservations et le paiement. À supprimer avant le lancement.",
-      address: "Central Area, Madinah", neighborhood: "المنطقة المركزية", distanceToHaramM: 400,
+      address: CITIES.includes("MADINAH") ? "Central Area, Madinah" : `Centre, ${cityName(CITIES[0])}`, neighborhood: CITIES.includes("MADINAH") ? "المنطقة المركزية" : "Centre", distanceToHaramM: 400,
       latitude: 24.4690, longitude: 39.6130, maxGuests: 4, bedrooms: 2, bathrooms: 1,
       amenities: ["wifi", "ac", "elevator", "kitchen", "familyFriendly"],
       pricePerNight: 5000, minNights: 1, instantBook: true, cancellationPolicy: "FLEXIBLE",

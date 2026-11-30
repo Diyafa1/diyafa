@@ -42,6 +42,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="flex min-h-screen flex-col">
         <I18nProvider locale={locale}>
+          {process.env.DEMO_MODE?.trim() === "1" && BRAND.id !== "diyafa" && (
+            <div className="bg-brand px-4 py-1.5 text-center text-xs text-white">Site de démonstration — annonces et réservations fictives · <a href="/login" className="text-white underline">comptes de test</a></div>
+          )}
           <Header user={user} t={t} locale={locale} />
           <main className="flex-1 pb-20 md:pb-0">{children}</main>
           <Footer t={t} />

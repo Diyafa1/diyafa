@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LISTING_TYPES } from "@/config/brand";
-import { CITIES } from "@/lib/cities";
+import { CITIES, cityName } from "@/lib/cities";
 import { db } from "@/lib/db";
 import { getT } from "@/lib/i18n/server";
 import { formatMoney } from "@/lib/money";
@@ -101,7 +101,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
                   const a = (map as Map<string, { bookings: number; volume: number; commissions: number }>).get(k);
                   return (
                     <tr key={k}>
-                      <td className="font-medium">{t(`${prefix}.${k}` as never)}</td>
+                      <td className="font-medium">{prefix === "city" ? cityName(k, locale) : t(`${prefix}.${k}` as never)}</td>
                       <td>{a?.bookings ?? 0}</td>
                       <td>{formatMoney(a?.volume ?? 0, locale)}</td>
                       <td>{formatMoney(a?.commissions ?? 0, locale)}</td>

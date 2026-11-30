@@ -10,18 +10,37 @@ import type { Metadata } from "next";
 import { getLocale } from "@/lib/i18n/server";
 import { pageMeta, NO_INDEX } from "@/lib/seo";
 import { SEO } from "@/lib/seo-content";
+import { DEMO_ACCOUNTS, DEMO_PASSWORD, demoMode } from "@/lib/demo-seed";
+import { resetDemoAction } from "@/app/actions/demo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return { ...pageMeta({ path: "/login", locale, ...SEO.login[locale] }), ...NO_INDEX };
 }
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string }> }) {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string; demo?: string; l?: string; b?: string }> }) {
   const { t } = await getT();
   const sp = await searchParams;
   return (
     <div className="container-page max-w-md py-10">
       <h1 className="mb-6 text-2xl">{t("auth.loginTitle")}</h1>
+      {demoMode() && (
+        <div className="card mb-6 space-y-3 border-brand p-4 text-sm">
+          <div className="font-semibold text-brand">Site de démonstration — comptes de test</div>
+          {sp.demo === "ready" && <p className="alert-brand">✅ Démo remplie : {sp.l} annonces et {sp.b} réservations.</p>}
+          <table className="w-full">
+            <tbody>
+              {DEMO_ACCOUNTS.map((a) => (
+                <tr key={a.email}><td className="py-1 pe-2 font-medium">{a.role}</td><td className="py-1" dir="ltr">{a.email}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p>Mot de passe pour tous : <strong dir="ltr">{DEMO_PASSWORD}</strong></p>
+          <form action={resetDemoAction}>
+            <SubmitButton className="btn-secondary btn-sm" pendingText="Remplissage… (30 s)">Remplir / réinitialiser la démo</SubmitButton>
+          </form>
+        </div>
+      )}
       {sp.error && <div className="mb-4"><Notice kind="brand">{t(`auth.err.${sp.error}` as TKey)}</Notice></div>}
       {googleEnabled() && <GoogleButton t={t} next={sp.next} />}
       <form action={loginAction} className="space-y-4">
