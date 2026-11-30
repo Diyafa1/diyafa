@@ -134,8 +134,8 @@ export function BookingWidget(props: {
           {quote.q.discount > 0 && <div className="flex justify-between text-brand"><dt>{t("book.discount")}</dt><dd>−{formatMoney(quote.q.discount, locale)}</dd></div>}
           <div className="flex justify-between border-t border-neutral-100 pt-2 font-semibold"><dt>{t("book.totalStay")}</dt><dd>{formatMoney(quote.q.total, locale)}</dd></div>
           <div className="mt-2 space-y-1 rounded-[12px] bg-brand-50 p-3">
-            <div className="flex justify-between font-semibold text-brand-dark"><dt>{t("book.online")}</dt><dd>{formatMoney(quote.q.onlineAmount, locale)}</dd></div>
-            <div className="flex justify-between text-neutral-700"><dt>{t("book.onSite")}</dt><dd>{formatMoney(quote.q.payOnSite, locale)}</dd></div>
+            <div className="flex justify-between font-semibold text-brand-dark"><dt>{quote.q.payOnSite > 0 ? t("book.online") : t("book.allOnline")}</dt><dd>{formatMoney(quote.q.onlineAmount, locale)}</dd></div>
+            {quote.q.payOnSite > 0 && <div className="flex justify-between text-neutral-700"><dt>{t("book.onSite")}</dt><dd>{formatMoney(quote.q.payOnSite, locale)}</dd></div>}
           </div>
         </dl>
       )}

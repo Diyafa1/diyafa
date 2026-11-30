@@ -1,4 +1,5 @@
 import "server-only";
+import { isHolyCity } from "./cities";
 import { Prisma, type Booking, type Listing, type User } from "@prisma/client";
 import crypto from "node:crypto";
 import { db } from "./db";
@@ -146,7 +147,8 @@ export async function prepareBooking(input: BookingInput, user: Pick<User, "id" 
     nights: nightsBetween(input.checkIn, checkOut),
     months,
     guests,
-    quote: computeQuote(subtotal, rates, promo.percent),
+    // Morocco: the whole stay is paid online (Diyafa pays the host by transfer); Makkah/Madinah: rest paid on site
+    quote: computeQuote(subtotal, rates, promo.percent, !isHolyCity(listing.city)),
     promoCode: promo.code,
     rates,
   };
@@ -280,7 +282,7 @@ export async function markPaymentPaid(paymentId: string) {
   if (b.promoCode === "PARRAINAGE" && b.guest.referredById) await rewardReferrer(b.guest.referredById, b.guest.name);
   await notifyOwner(
     `🟢 Al-Diyafa — nouvelle réservation ${b.code}`,
-    `${b.listing.title}\n${b.guest.name} · ${b.guests} pers.\n${dayKey(b.checkIn)} → ${dayKey(b.checkOut)}\nEncaissé en ligne : ${moneyText(b.onlineAmount)}\nÀ payer à l'hôte sur place : ${moneyText(b.payOnSite)}\n${status === "CONFIRMED" ? "Confirmée (réservation instantanée)" : "En attente de l'hôte"}`,
+    `${b.listing.title}\n${b.guest.name} · ${b.guests} pers.\n${dayKey(b.checkIn)} → ${dayKey(b.checkOut)}\nEncaissé en ligne : ${moneyText(b.onlineAmount)}${b.hostPayout > 0 ? `\nÀ virer à l'hôte : ${moneyText(b.hostPayout)}` : ""}${b.payOnSite > 0 ? `\nÀ payer à l'hôte sur place : ${moneyText(b.payOnSite)}` : ""}\n${status === "CONFIRMED" ? "Confirmée (réservation instantanée)" : "En attente de l'hôte"}`,
   );
   const fresh = { ...b, status: status as typeof b.status };
   await emailGuest(fresh, status === "CONFIRMED" ? "confirmed" : "requested");
@@ -346,7 +348,8 @@ export async function cancelBooking(bookingId: string, actor: User, reason: stri
     data: {
       status: "CANCELLED",
       refundedAmount: out.refundAmount,
-      hostPayout: 0,
+      // Morocco (paid in full online): the host keeps the same share of what the guest is NOT refunded
+      hostPayout: b.hostPayout > 0 && b.onlineAmount > 0 ? Math.round((b.hostPayout * Math.max(0, b.onlineAmount - out.refundAmount)) / b.onlineAmount) : 0,
       cancelledBy: by,
       cancelledAt: new Date(),
       cancelReason: reason.slice(0, 500) || null,

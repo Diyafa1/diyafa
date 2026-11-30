@@ -20,22 +20,27 @@ export type Quote = {
   onlineAmount: number; // paid online by card (Stripe) = serviceFee + hostCommission + vat
   payOnSite: number; // paid to the host on arrival = subtotal - hostCommission
   total: number; // whole stay for the guest = onlineAmount + payOnSite
-  hostPayout: number; // owed by Diyafa to the host: always 0 in this model (the host is paid on site)
+  hostPayout: number; // owed by Diyafa to the host by bank transfer: 0 when the host is paid on site
   platformRevenue: number; // serviceFee + hostCommission - discount (excl. VAT)
   discount: number; // promo / referral discount, paid by Diyafa (taken from the online part)
 };
 
 const pct = (amount: number, p: number) => Math.round((amount * p) / 100);
 
-export function computeQuote(subtotal: number, rates: Rates, discountPercent = 0): Quote {
+/**
+ * fullOnline (Morocco): the guest pays EVERYTHING online; Diyafa then pays the host their share by bank transfer (hostPayout).
+ * Otherwise (Makkah / Madinah): only Diyafa's share online, the rest to the host on site.
+ */
+export function computeQuote(subtotal: number, rates: Rates, discountPercent = 0, fullOnline = false): Quote {
   if (!Number.isInteger(subtotal) || subtotal < 0) throw new Error("invalid subtotal");
   const serviceFee = pct(subtotal, rates.guestFeePercent);
   const hostCommission = Math.min(subtotal, pct(subtotal, rates.hostPercent));
   const vat = pct(serviceFee + hostCommission, rates.vatPercent);
   // The discount never touches the host's share: Diyafa gives up part of its own commission.
   const discount = Math.min(pct(subtotal, Math.max(0, discountPercent)), serviceFee + hostCommission);
-  const onlineAmount = serviceFee + hostCommission + vat - discount;
-  const payOnSite = subtotal - hostCommission;
+  const hostShare = subtotal - hostCommission;
+  const onlineAmount = serviceFee + hostCommission + vat - discount + (fullOnline ? hostShare : 0);
+  const payOnSite = fullOnline ? 0 : hostShare;
   return {
     subtotal,
     serviceFee,
@@ -44,7 +49,7 @@ export function computeQuote(subtotal: number, rates: Rates, discountPercent = 0
     onlineAmount,
     payOnSite,
     total: onlineAmount + payOnSite,
-    hostPayout: 0,
+    hostPayout: fullOnline ? hostShare : 0,
     platformRevenue: serviceFee + hostCommission - discount,
     discount,
   };

@@ -1,6 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
-import { CITIES, cityName, isCity } from "@/lib/cities";
+import { CITIES, cityName, isCity, isHolyCity } from "@/lib/cities";
 import { after } from "next/server";
 import { sendHostWelcome } from "@/lib/welcome";
 import { revalidatePath } from "next/cache";
@@ -292,6 +292,11 @@ export async function submitListingAction(formData: FormData) {
     redirect(`/host/listings/${l.id}?error=ownerPhone`);
   } else if ((l.type === "LONG_TERM" && !l.pricePerYear) || (l.type === "SHORT_STAY" && !l.pricePerNight)) {
     redirect(`/host/listings/${l.id}?error=price`);
+  }
+  // Morocco (paid in full online): we need the host's bank details to send their share (long-term = no online payment)
+  if (!isHolyCity(l.city) && l.type !== "LONG_TERM") {
+    const prof = await db.hostProfile.findUnique({ where: { userId: user.id }, select: { iban: true } });
+    if (!prof?.iban) redirect(`/host/listings/${l.id}?error=iban`);
   }
   if (!["DRAFT", "REJECTED"].includes(l.status)) redirect(`/host/listings/${l.id}`);
   await db.listing.update({ where: { id: l.id }, data: { status: "PENDING", rejectionReason: null } });

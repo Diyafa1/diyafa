@@ -42,7 +42,7 @@ const T = {
     hostNewS: (c: string) => `Nouvelle réservation ${c}`, hostNewT: "Vous avez une nouvelle réservation",
     hostReqS: (c: string) => `Nouvelle demande à accepter ${c}`, hostReqT: "Nouvelle demande de réservation",
     hostReqI: "Merci d'accepter ou de refuser dans les 24 heures. Sans réponse, la demande est refusée automatiquement.",
-    hostPay: "Vous recevrez sur place", hostReminderS: (c: string) => `Arrivée demain ${c}`, hostReminderT: "Un voyageur arrive demain",
+    hostPay: "Vous recevrez sur place", hostTransfer: "Vous recevrez par virement", hostReminderS: (c: string) => `Arrivée demain ${c}`, hostReminderT: "Un voyageur arrive demain",
     reason: "Raison",
   },
   en: {
@@ -69,7 +69,7 @@ const T = {
     hostNewS: (c: string) => `New booking ${c}`, hostNewT: "You have a new booking",
     hostReqS: (c: string) => `New request to accept ${c}`, hostReqT: "New booking request",
     hostReqI: "Please accept or decline within 24 hours. Without an answer, the request is declined automatically.",
-    hostPay: "You will receive on site", hostReminderS: (c: string) => `Arrival tomorrow ${c}`, hostReminderT: "A traveller arrives tomorrow",
+    hostPay: "You will receive on site", hostTransfer: "You will receive by bank transfer", hostReminderS: (c: string) => `Arrival tomorrow ${c}`, hostReminderT: "A traveller arrives tomorrow",
     reason: "Reason",
   },
   ar: {
@@ -96,7 +96,7 @@ const T = {
     hostNewS: (c: string) => `حجز جديد ${c}`, hostNewT: "لديك حجز جديد",
     hostReqS: (c: string) => `طلب حجز جديد ${c}`, hostReqT: "طلب حجز جديد",
     hostReqI: "يرجى القبول أو الرفض خلال 24 ساعة، وإلا سيُرفض الطلب تلقائيًا.",
-    hostPay: "ستستلم عند الوصول", hostReminderS: (c: string) => `وصول غدًا ${c}`, hostReminderT: "يصل ضيف غدًا",
+    hostPay: "ستستلم عند الوصول", hostTransfer: "ستستلم بتحويل بنكي", hostReminderS: (c: string) => `وصول غدًا ${c}`, hostReminderT: "يصل ضيف غدًا",
     reason: "السبب",
   },
 };
@@ -125,7 +125,7 @@ export async function emailGuest(b: FullBooking, kind: GuestEmailKind, extra: { 
   const t = T[l];
   const money: [string, string][] = [
     [t.paidOnline, formatMoney(b.onlineAmount, l)],
-    [t.payOnSite, formatMoney(b.payOnSite, l)],
+    ...(b.payOnSite > 0 ? [[t.payOnSite, formatMoney(b.payOnSite, l)]] as [string, string][] : []),
     [t.total, formatMoney(b.total, l)],
   ];
   const tripUrl = `${app()}/trips/${b.id}`;
@@ -136,7 +136,7 @@ export async function emailGuest(b: FullBooking, kind: GuestEmailKind, extra: { 
     accepted: { s: t.acceptedS(b.code), c: { ...base, title: t.acceptedT, intro: t.confirmedI, rows: summary(b, l), highlight: money, button: { label: t.view, url: tripUrl } } },
     declined: { s: t.declinedS(b.code), c: { ...base, title: t.declinedT, intro: t.declinedI, rows: [[t.code, b.code]] as [string, string][], highlight: [[t.refund, formatMoney(b.onlineAmount, l)]] as [string, string][], button: { label: t.search, url: `${app()}/search` } } },
     cancelled: { s: t.cancelledS(b.code), c: { ...base, title: t.cancelledT, rows: [...summary(b, l), ...(extra.reason ? [[t.reason, extra.reason]] as [string, string][] : [])], highlight: [[t.refund, formatMoney(extra.refund ?? 0, l)]] as [string, string][], button: { label: t.view, url: tripUrl } } },
-    reminder: { s: t.reminderS(b.code), c: { ...base, title: t.reminderT, intro: t.reminderI, rows: [...summary(b, l), [t.address, b.listing.address]] as [string, string][], highlight: [[t.payOnSite, formatMoney(b.payOnSite, l)]] as [string, string][], button: { label: t.view, url: tripUrl } } },
+    reminder: { s: t.reminderS(b.code), c: { ...base, title: t.reminderT, intro: t.reminderI, rows: [...summary(b, l), [t.address, b.listing.address]] as [string, string][], highlight: b.payOnSite > 0 ? ([[t.payOnSite, formatMoney(b.payOnSite, l)]] as [string, string][]) : undefined, button: { label: t.view, url: tripUrl } } },
     review: { s: t.reviewS, c: { ...base, title: t.reviewT, intro: t.reviewI, button: { label: t.review, url: tripUrl } } },
   }[kind];
   await sendBrandEmail(b.guest.email, `Al-Diyafa — ${m.s}`, m.c);
@@ -150,7 +150,7 @@ export async function emailHost(b: FullBooking, kind: HostEmailKind, extra: { re
   const t = T[l];
   const url = `${app()}/host/bookings`;
   const rows: [string, string][] = [...summary(b, l), [l === "ar" ? "الضيف" : l === "fr" ? "Voyageur" : "Traveller", b.guest.name]];
-  const base = { locale: l, ...card(b, l), rows, highlight: [[t.hostPay, formatMoney(b.payOnSite, l)]] as [string, string][] };
+  const base = { locale: l, ...card(b, l), rows, highlight: [b.payOnSite > 0 ? [t.hostPay, formatMoney(b.payOnSite, l)] : [t.hostTransfer, formatMoney(b.hostPayout, l)]] as [string, string][] };
   const m = {
     new: { s: t.hostNewS(b.code), c: { ...base, title: t.hostNewT, button: { label: t.viewHost, url } } },
     request: { s: t.hostReqS(b.code), c: { ...base, title: t.hostReqT, intro: t.hostReqI, button: { label: t.answer, url: `${app()}/host` } } },

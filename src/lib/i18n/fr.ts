@@ -409,6 +409,9 @@ export const fr: Dict = {
 
   "book.online": "À payer maintenant en ligne (acompte)",
   "book.onSite": "À payer à l'hôte à l'arrivée",
+  "book.allOnline": "À payer maintenant en ligne (séjour complet)",
+  "host.bankHint": "Obligatoire si vous louez au Maroc : nous vous versons votre part par virement après l'arrivée du voyageur.",
+  "lf.err.iban": "Pour publier au Maroc, ajoutez d'abord votre IBAN / RIB dans votre profil d'hôte (nous vous payons par virement).",
   "book.totalStay": "Total du séjour",
   "book.onlineNote": "Seul l'acompte est payé en ligne. Vous réglez le reste directement à l'hôte à votre arrivée.",
   "pay.onSiteNote": "Reste à payer à l'hôte à l'arrivée : {amount}",

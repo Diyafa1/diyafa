@@ -16,8 +16,8 @@ export default async function HostEarnings() {
     orderBy: { checkIn: "desc" },
   });
   const today = todayUTC();
-  const received = rows.filter((b) => b.checkIn < today).reduce((s, b) => s + b.payOnSite, 0);
-  const upcoming = rows.filter((b) => b.checkIn >= today).reduce((s, b) => s + b.payOnSite, 0);
+  const received = rows.filter((b) => b.checkIn < today).reduce((s, b) => s + (b.payOnSite + b.hostPayout), 0);
+  const upcoming = rows.filter((b) => b.checkIn >= today).reduce((s, b) => s + (b.payOnSite + b.hostPayout), 0);
   return (
     <div className="space-y-8">
       <Notice>{t("earn.netNote")}</Notice>
@@ -37,7 +37,7 @@ export default async function HostEarnings() {
                     <td><div dir="ltr">{b.code}</div><div className="text-xs text-neutral-500">{b.listing.title}</div></td>
                     <td>{fmtDay(b.checkIn, locale)}</td>
                     <td>{fmtDay(b.checkOut, locale)}</td>
-                    <td className="font-semibold">{formatMoney(b.payOnSite, locale)}</td>
+                    <td className="font-semibold">{formatMoney((b.payOnSite + b.hostPayout), locale)}</td>
                   </tr>
                 ))}
               </tbody>

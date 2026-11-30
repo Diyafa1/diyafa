@@ -408,6 +408,9 @@ export const en = {
 
   "book.online": "To pay now online (deposit)",
   "book.onSite": "To pay the host on arrival",
+  "book.allOnline": "To pay now online (whole stay)",
+  "host.bankHint": "Required if you rent out in Morocco: we send you your share by bank transfer after the traveller arrives.",
+  "lf.err.iban": "To publish in Morocco, first add your IBAN / RIB in your host profile (we pay you by bank transfer).",
   "book.totalStay": "Total for the stay",
   "book.onlineNote": "Only the deposit is paid online. You pay the rest directly to the host when you arrive.",
   "pay.onSiteNote": "Remaining to pay the host on arrival: {amount}",
