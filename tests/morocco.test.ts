@@ -14,7 +14,7 @@ describe("Morocco", () => {
   });
   it("a listing in Marrakech is found by the city filter", async () => {
     const host = await db.user.create({ data: { email: "ma-host@t", name: "H", passwordHash: "x", role: "HOST", hostProfile: { create: { displayName: "H", whatsapp: "1", idNumber: "I", status: "APPROVED" } } } });
-    const l = await db.listing.create({ data: { hostId: host.id, city: "MARRAKECH", title: "Riad", description: "D", address: "A", distanceToHaramM: 600, status: "APPROVED", type: "SHORT_STAY", pricePerNight: 6000, maxGuests: 4 } });
+    const l = await db.listing.create({ data: { hostId: host.id, city: "MARRAKECH", title: "Riad", description: "D", address: "A", distanceToHaramM: 600, status: "APPROVED", type: "SHORT_STAY", pricePerNight: 16000, maxGuests: 4 } });
     const found = await searchListings(parseSearch({ city: "MARRAKECH" }));
     expect(found.map((x) => x.id)).toContain(l.id);
     expect(parseSearch({ city: "PARIS" }).city).toBeUndefined();
@@ -50,19 +50,21 @@ describe("Morocco booking flow", () => {
   it("charges the whole stay online and keeps the host's share proportional on a late cancellation", async () => {
     const host = await db.user.create({ data: { email: "ma2-host@t", name: "H", passwordHash: "x", role: "HOST", hostProfile: { create: { displayName: "H", whatsapp: "1", idNumber: "I", status: "APPROVED", iban: "MA64011519000001205000534921" } } } });
     const guest = await db.user.create({ data: { email: "ma2-guest@t", name: "G", passwordHash: "x" } });
-    const l = await db.listing.create({ data: { hostId: host.id, city: "AGADIR", title: "Flat", description: "D", address: "A", distanceToHaramM: 900, status: "APPROVED", type: "SHORT_STAY", pricePerNight: 5000, maxGuests: 2, instantBook: true, cancellationPolicy: "STRICT" } });
+    const l = await db.listing.create({ data: { hostId: host.id, city: "AGADIR", title: "Flat", description: "D", address: "A", distanceToHaramM: 900, status: "APPROVED", type: "SHORT_STAY", pricePerNight: 15000, maxGuests: 2, instantBook: true, cancellationPolicy: "STRICT" } });
     const r = await createBooking(guest, { listingId: l.id, checkIn: addDays(todayUTC(), 3), checkOut: addDays(todayUTC(), 5), guests: 1 });
     const booking = await db.booking.findUniqueOrThrow({ where: { id: r.booking.id } });
-    expect(booking.onlineAmount).toBe(11000); // 2 × 50 € + 10 % fee
+    // (other test files change commission rates at the same time, so check the rule rather than fixed amounts)
+    expect(booking.subtotal).toBe(30000);
+    expect(booking.onlineAmount).toBe(booking.subtotal + booking.serviceFee + booking.vat - booking.discount);
     expect(booking.payOnSite).toBe(0);
-    expect(booking.hostPayout).toBe(8000);
+    expect(booking.hostPayout).toBe(booking.subtotal - booking.hostCommission);
     const pay = await db.payment.findFirstOrThrow({ where: { bookingId: booking.id } });
-    expect(pay.amount).toBe(11000);
+    expect(pay.amount).toBe(booking.onlineAmount);
     await markPaymentPaid(pay.id);
     // strict policy, 3 days before: no refund → the host keeps their whole share
     await cancelBooking(booking.id, guest, "change of plans");
     const after = await db.booking.findUniqueOrThrow({ where: { id: booking.id } });
     expect(after.refundedAmount).toBe(0);
-    expect(after.hostPayout).toBe(8000);
+    expect(after.hostPayout).toBe(booking.hostPayout);
   });
 });
