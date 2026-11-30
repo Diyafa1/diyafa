@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cityName } from "@/lib/cities";
 import { thumbUrl } from "@/lib/photo-url";
 import type { ListingCardData } from "@/lib/listings";
 import type { Locale, T } from "@/lib/i18n";
@@ -23,7 +24,7 @@ export function ListingCard({ l, t, locale, query = "" }: { l: ListingCardData; 
           <span className="shrink-0 text-xs text-neutral-700">★ {l.rating.toFixed(1)}</span>
         )}
       </div>
-      <div className="text-xs text-neutral-500">{t(`city.${l.city}`)}{l.neighborhood ? ` · ${l.neighborhood}` : ""}</div>
+      <div className="text-xs text-neutral-500">{cityName(l.city, locale)}{l.neighborhood ? ` · ${l.neighborhood}` : ""}</div>
       <DistanceBadge meters={l.distanceToHaramM} walk={l.walkMinutes} driveMinutes={l.driveMinutes} city={l.city} t={t} compact />
       {l.type === "SHARED_BED" && l.bedGender && <div className="mt-1"><span className="badge-brand">{t(`beds.for.${l.bedGender}`)}</span></div>}
       <div className="mt-1 text-sm">

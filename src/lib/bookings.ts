@@ -1,5 +1,5 @@
 import "server-only";
-import { isHolyCity } from "./cities";
+import { isFullOnline } from "./cities";
 import { Prisma, type Booking, type Listing, type User } from "@prisma/client";
 import crypto from "node:crypto";
 import { db } from "./db";
@@ -148,7 +148,7 @@ export async function prepareBooking(input: BookingInput, user: Pick<User, "id" 
     months,
     guests,
     // Morocco: the whole stay is paid online (Diyafa pays the host by transfer); Makkah/Madinah: rest paid on site
-    quote: computeQuote(subtotal, rates, promo.percent, !isHolyCity(listing.city)),
+    quote: computeQuote(subtotal, rates, promo.percent, isFullOnline(listing.city)),
     promoCode: promo.code,
     rates,
   };

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cityName } from "@/lib/cities";
 import { thumbUrl } from "@/lib/photo-url";
 import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -29,7 +30,7 @@ export default async function HostListings() {
               </div>
               <div className="min-w-0 flex-1 text-sm">
                 <div className="flex items-start justify-between gap-2"><span className="truncate font-medium">{l.title}</span><StatusBadge status={l.status} label={t(`lstatus.${l.status}`)} /></div>
-                <div className="text-neutral-500">{t(`type.${l.type}`)} · {t(`city.${l.city}`)}</div>
+                <div className="text-neutral-500">{t(`type.${l.type}`)} · {cityName(l.city, locale)}</div>
                 <div>{formatListingPrice(l, displayPrice(l), locale)}</div>
                 {l.rejectionReason && l.status === "REJECTED" && <div className="text-brand">{l.rejectionReason}</div>}
                 {l.paused && <div className="font-medium text-brand">⏸️ {t("cal.pausedBadge")}</div>}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cityName } from "@/lib/cities";
 import { thumbUrl } from "@/lib/photo-url";
 import type { Booking, Listing, ListingPhoto } from "@prisma/client";
 import type { Locale, T } from "@/lib/i18n";
@@ -21,7 +22,7 @@ export function TripCard({ b, t, locale, href }: { b: Booking & { listing: Listi
           <div className="truncate font-medium">{b.listing.title}</div>
           <StatusBadge status={b.status} label={t(`status.${b.status}`)} />
         </div>
-        <div className="text-xs text-neutral-500">{t(`city.${b.listing.city}`)} · {b.code}</div>
+        <div className="text-xs text-neutral-500">{cityName(b.listing.city, locale)} · {b.code}</div>
         <div className="text-sm text-neutral-700">{fmtDay(b.checkIn, locale)} → {fmtDay(b.checkOut, locale)}</div>
         <div className="text-sm font-medium">{formatMoney(b.total, locale)}</div>
       </div>

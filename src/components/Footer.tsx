@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CITIES, CITY_SLUG } from "@/lib/cities";
+import { CITIES, CITY_SLUG, cityName } from "@/lib/cities";
 import type { T } from "@/lib/i18n";
 import { LogoMark } from "./Logo";
 
@@ -12,7 +12,7 @@ export function Footer({ t }: { t: T }) {
           <span>© {new Date().getFullYear()} {t("app.name")} — {t("footer.rights")}</span>
         </div>
         <nav className="flex flex-wrap gap-4">
-          {CITIES.map((c) => <Link key={c} href={`/${CITY_SLUG[c]}`} className="text-neutral-600">{t(`city.${c}`)}</Link>)}
+          {CITIES.map((c) => <Link key={c} href={`/${CITY_SLUG[c]}`} className="text-neutral-600">{cityName(c, t.locale)}</Link>)}
           <Link href="/help" className="text-neutral-600">{t("footer.help")}</Link>
           <Link href="/contact" className="text-neutral-600">{t("footer.contact")}</Link>
           <Link href="/terms" className="text-neutral-600">{t("footer.terms")}</Link>

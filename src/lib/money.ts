@@ -1,3 +1,4 @@
+import { cityConfig } from "./cities";
 /**
  * Currency of the whole site. Amounts are stored as integers in the smallest unit (cents for EUR).
  * To change currency later, change this line (and the "(€)" labels in src/lib/i18n).
@@ -17,16 +18,19 @@ export function formatMoney(cents: number, locale = "ar"): string {
 export const moneyText = (cents: number) => `${(cents / 100).toFixed(2)} €`;
 export const toCents = (amount: number) => Math.round(amount * 100);
 
-/** Long-term rentals in Saudi Arabia are priced per year in Saudi riyals (paid directly, never online). */
-export function formatSAR(halalas: number, locale = "ar"): string {
+/** Amount in another currency (e.g. yearly rents in Saudi riyals), whole units only. */
+export function formatCurrency(minorUnits: number, currency: string, locale = "ar"): string {
   const loc = locale === "ar" ? "ar-SA-u-nu-latn" : locale === "fr" ? "fr-FR" : "en-US";
-  return new Intl.NumberFormat(loc, { style: "currency", currency: "SAR", maximumFractionDigits: 0 }).format(halalas / 100);
+  return new Intl.NumberFormat(loc, { style: "currency", currency, maximumFractionDigits: 0 }).format(minorUnits / 100);
 }
+export const formatSAR = (halalas: number, locale = "ar") => formatCurrency(halalas, "SAR", locale);
 
-/** Long-term in Makkah / Madinah: riyals. Everything else (short stays, beds, Morocco): euros. */
-export const priceInSAR = (l: { type: string; city?: string | null }) => l.type === "LONG_TERM" && (l.city === "MAKKAH" || l.city === "MADINAH");
+/** Currency of a listing's displayed price: yearly rents use the city's long-term currency (SAR in Makkah / Madinah). */
+export const listingCurrency = (l: { type: string; city?: string | null }) => (l.type === "LONG_TERM" ? cityConfig(l.city)?.longTermCurrency ?? CURRENCY : CURRENCY);
+export const priceInSAR = (l: { type: string; city?: string | null }) => listingCurrency(l) === "SAR";
 
 /** Price shown for a listing. */
 export function formatListingPrice(l: { type: string; city?: string | null }, amount: number, locale = "ar") {
-  return priceInSAR(l) ? formatSAR(amount, locale) : formatMoney(amount, locale);
+  const cur = listingCurrency(l);
+  return cur === CURRENCY ? formatMoney(amount, locale) : formatCurrency(amount, cur, locale);
 }

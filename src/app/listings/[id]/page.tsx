@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BRAND } from "@/config/brand";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
@@ -43,10 +44,10 @@ async function load(id: string, viewerId?: string, isAdmin?: boolean) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const l = await db.listing.findFirst({ where: { id, ...PUBLIC_LISTING }, include: { photos: { orderBy: { position: "asc" }, take: 1 } } });
-  if (!l) return { title: "Al-Diyafa", ...NO_INDEX };
+  if (!l) return { title: BRAND.name.fr, ...NO_INDEX };
   const { t, locale } = await getT();
   const tx = localizedTexts(l, locale);
-  const city = t(`city.${l.city}`);
+  const city = cityName(l.city, locale);
   const desc = `${t(`type.${l.type}`)} · ${city}${l.distanceToHaramM ? ` · ${l.distanceToHaramM < 1000 ? `${l.distanceToHaramM} m` : `${(l.distanceToHaramM / 1000).toFixed(1)} km`} — ${isHolyCity(l.city) ? "Haram" : t("map.center")}` : ""}. ${tx.description}`.replace(/\s+/g, " ").slice(0, 158);
   return pageMeta({ path: `/listings/${l.id}`, locale, title: `${tx.title} — ${city}`, description: desc, image: l.photos[0]?.url });
 }
@@ -94,7 +95,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
           )}
           <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-neutral-600">
             <span className="badge-brand">{t(`type.${l.type}`)}</span>
-            <span>{t(`city.${l.city}`)}{l.neighborhood ? ` · ${l.neighborhood}` : ""}</span>
+            <span>{cityName(l.city, locale)}{l.neighborhood ? ` · ${l.neighborhood}` : ""}</span>
             {avg !== null && <span>★ {avg.toFixed(1)} ({l.reviews.length})</span>}
             <span className="text-neutral-400" dir="ltr">{listingRef(l.id)}</span>
           </div>

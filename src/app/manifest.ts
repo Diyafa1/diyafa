@@ -1,28 +1,29 @@
 import type { MetadataRoute } from "next";
+import { BRAND } from "@/config/brand";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Al-Diyafa الضيافة",
-    short_name: "Al-Diyafa",
-    description: "L'hospitalité, où que vous alliez — Hospitality, wherever you go — كرم الضيافة أينما ذهبت",
+    name: `${BRAND.name.fr} ${BRAND.name.ar}`,
+    short_name: BRAND.name.fr,
+    description: `${BRAND.tagline.fr} — ${BRAND.tagline.en} — ${BRAND.tagline.ar}`,
     start_url: "/?source=app",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
     background_color: "#ffffff",
-    theme_color: "#7A2E3A",
+    theme_color: BRAND.colors.brand,
     dir: "auto",
     categories: ["travel", "lifestyle"],
     icons: [
-      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-      { src: "/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: `${BRAND.iconsDir}/icon-192.png`, sizes: "192x192", type: "image/png" },
+      { src: `${BRAND.iconsDir}/icon-512.png`, sizes: "512x512", type: "image/png" },
+      { src: `${BRAND.iconsDir}/icon-maskable-512.png`, sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Makkah", url: "/makkah", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
-      { name: "Madinah", url: "/madinah", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
-      { name: "Mes voyages · Trips", url: "/trips", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Makkah", url: "/makkah", icons: [{ src: `${BRAND.iconsDir}/icon-192.png`, sizes: "192x192" }] },
+      { name: "Madinah", url: "/madinah", icons: [{ src: `${BRAND.iconsDir}/icon-192.png`, sizes: "192x192" }] },
+      { name: "Mes voyages · Trips", url: "/trips", icons: [{ src: `${BRAND.iconsDir}/icon-192.png`, sizes: "192x192" }] },
     ],
   };
 }

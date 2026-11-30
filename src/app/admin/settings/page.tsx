@@ -1,4 +1,5 @@
 import { requireSection } from "@/lib/auth";
+import { LISTING_TYPES } from "@/config/brand";
 import { getT } from "@/lib/i18n/server";
 import { getAllRates } from "@/lib/settings";
 import { automationSettingsAction, optimizePhotosAction, saveRatesAction, telegramAction, translateAllAction } from "@/app/actions/admin";
@@ -24,7 +25,7 @@ export default async function AdminSettings({ searchParams }: { searchParams: Pr
     <div className="max-w-3xl space-y-8">
     <form action={saveRatesAction} className="space-y-4">
       <Notice>{t("admin.ratesNote")}</Notice>
-      {(["SHORT_STAY", "SHARED_BED", "LONG_TERM"] as const).map((type) => {
+      {LISTING_TYPES.map((type) => {
         const r = rates[type];
         const ex = computeQuote(100000, r);
         return (

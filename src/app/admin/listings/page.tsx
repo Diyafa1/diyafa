@@ -1,4 +1,5 @@
 import { requireSection } from "@/lib/auth";
+import { cityName } from "@/lib/cities";
 import { thumbUrl } from "@/lib/photo-url";
 import Link from "next/link";
 import { Choice } from "@/components/Choice";
@@ -50,7 +51,7 @@ export default async function AdminListings({ searchParams }: { searchParams: Pr
                 <ReviewTrace by={l.reviewedBy} at={l.reviewedAt} status={l.status} />
               </div>
             </div>
-            <div className="text-neutral-600">{t(`type.${l.type}`)} · {t(`city.${l.city}`)} · {l.distanceToHaramM} m · {formatListingPrice(l, displayPrice(l), locale)}</div>
+            <div className="text-neutral-600">{t(`type.${l.type}`)} · {cityName(l.city, locale)} · {l.distanceToHaramM} m · {formatListingPrice(l, displayPrice(l), locale)}</div>
             <div className="text-neutral-600">{l.type === "LONG_TERM" ? t("lt.ownerLabel") : t("role.HOST")} : {l.host.hostProfile?.displayName ?? l.host.name} ({l.host.hostProfile ? t(`rstatus.${l.host.hostProfile.status}`) : "—"})</div>
             <div className="text-xs text-neutral-500">{t("lf.photos")}: {l._count.photos} · {t("admin.bookings")}: {l._count.bookings}</div>
             {l.type === "LONG_TERM" && (

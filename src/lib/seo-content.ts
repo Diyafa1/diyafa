@@ -1,4 +1,5 @@
-import type { City } from "@prisma/client";
+import { cityConfig, countryName, countryOf, type City } from "@/lib/cities";
+import { BRAND, brandify, type L3 } from "@/config/brand";
 import type { Locale } from "@/lib/i18n";
 
 type Page = { title: string; description: string };
@@ -165,41 +166,22 @@ const HOLY_PAGES: Record<"MAKKAH" | "MADINAH", Record<Locale, CityPage>> = {
   },
 };
 
-/** Morocco: one landing page per city, built from a shared structure + what makes each city special. */
-const MA_CITY: Record<"TANGIER" | "AGADIR" | "MARRAKECH" | "TETOUAN", Record<Locale, { name: string; near: string; why: string }>> = {
-  TANGIER: {
-    fr: { name: "Tanger", near: "la médina, le Grand Socco et la corniche", why: "Porte de l'Afrique face à l'Espagne, Tanger mêle médina historique, plages et quartiers modernes." },
-    en: { name: "Tangier", near: "the medina, the Grand Socco and the seafront", why: "Gateway to Africa facing Spain, Tangier blends a historic medina, beaches and modern districts." },
-    ar: { name: "طنجة", near: "المدينة القديمة والسوق الكبير والكورنيش", why: "بوابة إفريقيا المطلة على إسبانيا، تجمع طنجة بين المدينة العتيقة والشواطئ والأحياء الحديثة." },
-  },
-  AGADIR: {
-    fr: { name: "Agadir", near: "la plage, la marina et le souk El Had", why: "Agadir, c'est le soleil toute l'année, une longue plage de sable et une ville idéale pour les familles." },
-    en: { name: "Agadir", near: "the beach, the marina and Souk El Had", why: "Agadir means sunshine all year, a long sandy beach and a city that is ideal for families." },
-    ar: { name: "أكادير", near: "الشاطئ والمارينا وسوق الأحد", why: "أكادير مدينة الشمس طوال السنة، بشاطئ رملي طويل، ومثالية للعائلات." },
-  },
-  MARRAKECH: {
-    fr: { name: "Marrakech", near: "la place Jemaa el-Fna, la Koutoubia et la médina", why: "La ville ocre : médina, souks, riads et jardins, à quelques heures de l'Atlas et du désert." },
-    en: { name: "Marrakesh", near: "Jemaa el-Fna square, the Koutoubia and the medina", why: "The red city: medina, souks, riads and gardens, a few hours from the Atlas mountains and the desert." },
-    ar: { name: "مراكش", near: "ساحة جامع الفنا والكتبية والمدينة القديمة", why: "المدينة الحمراء: المدينة العتيقة والأسواق والرياضات والحدائق، على بعد ساعات من الأطلس والصحراء." },
-  },
-  TETOUAN: {
-    fr: { name: "Tétouan", near: "la médina classée à l'UNESCO et la place Hassan II", why: "La « colombe blanche » : une médina andalouse classée à l'UNESCO, entre montagnes et plages de Martil et M'diq." },
-    en: { name: "Tetouan", near: "the UNESCO-listed medina and Hassan II square", why: "The “white dove”: an Andalusian medina listed by UNESCO, between mountains and the beaches of Martil and M'diq." },
-    ar: { name: "تطوان", near: "المدينة العتيقة المصنفة لدى اليونسكو وساحة الحسن الثاني", why: "«الحمامة البيضاء»: مدينة أندلسية عتيقة مصنفة لدى اليونسكو، بين الجبال وشواطئ مرتيل والمضيق." },
-  },
-};
+type CityText = { name: string; near: string; why: string; country: string };
 
-function moroccoPage(c: { name: string; near: string; why: string }, l: Locale): CityPage {
+/** City page built from the brand configuration (any city that is not Makkah / Madinah). */
+function cityPageFrom(c: CityText, l: Locale, o: { fullOnline: boolean }): CityPage {
+  const beds = BRAND.features.sharedBeds;
+  const long = BRAND.features.longTerm;
   if (l === "en")
     return {
-      title: `Apartments and rooms to rent in ${c.name}, Morocco — Al-Diyafa`,
-      description: `Apartments, rooms and long-term rentals in ${c.name}, close to ${c.near}. Verified hosts, distance to the city centre shown, easy booking.`,
+      title: `Apartments and rooms to rent in ${c.name}, ${c.country} — Al-Diyafa`,
+      description: `Apartments, rooms${long ? " and long-term rentals" : ""} in ${c.name}, close to ${c.near}. Verified hosts, distance to the city centre shown, easy booking.`,
       h1: `Stays in ${c.name}`,
-      intro: [c.why, `On Al-Diyafa, every listing in ${c.name} shows the distance to the city centre and the time on foot or by car. Choose a whole apartment for the family, a room, a bed in a men-only or women-only home, or a long-term rental.`, "Hosts are verified by our team. You pay the whole stay online, securely; Al-Diyafa pays the host after you arrive."],
+      intro: [c.why, `On Al-Diyafa, every listing in ${c.name} shows the distance to the city centre and the time on foot or by car. Choose a whole apartment for the family, a room${beds ? ", a bed in a men-only or women-only home" : ""}${long ? ", or a long-term rental" : ""}.`, o.fullOnline ? "Hosts are verified by our team. You pay the whole stay online, securely; Al-Diyafa pays the host after you arrive." : "Hosts are verified by our team. You only pay the booking fee online; the rest is paid to the host when you arrive."],
       faq: [
         { q: `Where should I stay in ${c.name}?`, a: `Most travellers look for a place close to ${c.near}. Each listing shows its distance to the city centre.` },
-        { q: "How does payment work?", a: "In Morocco you pay the whole stay online by card, securely. Nothing to pay on site: Al-Diyafa pays the host after your arrival." },
-        { q: `Can I rent for several months in ${c.name}?`, a: "Yes, the “Long-term rental” category offers yearly rentals. Contact us on WhatsApp and we arrange the visit." },
+        { q: "How does payment work?", a: o.fullOnline ? "You pay the whole stay online by card, securely. Nothing to pay on site: Al-Diyafa pays the host after your arrival." : "You only pay the booking fee online. The price of the stay is paid directly to the host when you arrive." },
+        ...(long ? [{ q: `Can I rent for several months in ${c.name}?`, a: "Yes, the “Long-term rental” category offers yearly rentals. Contact us on WhatsApp and we arrange the visit." }] : []),
         { q: "Are the hosts verified?", a: "Yes, every host sends an ID document and is checked by our team before publishing." },
       ],
       cta: `See stays in ${c.name}`,
@@ -207,28 +189,28 @@ function moroccoPage(c: { name: string; near: string; why: string }, l: Locale):
     };
   if (l === "ar")
     return {
-      title: `شقق وغرف للإيجار في ${c.name}، المغرب — الضيافة`,
-      description: `شقق وغرف وإيجار طويل الأمد في ${c.name}، قرب ${c.near}. مضيفون موثّقون، المسافة إلى وسط المدينة واضحة، وحجز سهل.`,
+      title: `شقق وغرف للإيجار في ${c.name}، ${c.country} — الضيافة`,
+      description: `شقق وغرف${long ? " وإيجار طويل الأمد" : ""} في ${c.name}، قرب ${c.near}. مضيفون موثّقون، المسافة إلى وسط المدينة واضحة، وحجز سهل.`,
       h1: `سكن في ${c.name}`,
-      intro: [c.why, `على الضيافة، يوضح كل إعلان في ${c.name} المسافة إلى وسط المدينة والوقت سيرًا أو بالسيارة. اختر شقة كاملة للعائلة، أو غرفة، أو سريرًا في سكن مخصص للرجال أو للنساء، أو إيجارًا طويل الأمد.`, "يتحقق فريقنا من المضيفين. تدفع الإقامة كاملة عبر الإنترنت بأمان، وتدفع الضيافة للمضيف بعد وصولك."],
+      intro: [c.why, `على الضيافة، يوضح كل إعلان في ${c.name} المسافة إلى وسط المدينة والوقت سيرًا أو بالسيارة. اختر شقة كاملة للعائلة، أو غرفة${beds ? "، أو سريرًا في سكن مخصص للرجال أو للنساء" : ""}${long ? "، أو إيجارًا طويل الأمد" : ""}.`, o.fullOnline ? "يتحقق فريقنا من المضيفين. تدفع الإقامة كاملة عبر الإنترنت بأمان، وتدفع الضيافة للمضيف بعد وصولك." : "يتحقق فريقنا من المضيفين. تدفع عبر الإنترنت رسوم الحجز فقط، والباقي تدفعه للمضيف عند وصولك."],
       faq: [
         { q: `أين أقيم في ${c.name}؟`, a: `يبحث أغلب المسافرين عن سكن قرب ${c.near}. يوضح كل إعلان المسافة إلى وسط المدينة.` },
-        { q: "كيف يتم الدفع؟", a: "في المغرب تدفع الإقامة كاملة بالبطاقة عبر الإنترنت بأمان. لا شيء تدفعه في المكان: الضيافة تدفع للمضيف بعد وصولك." },
-        { q: `هل يمكنني الاستئجار لعدة أشهر في ${c.name}؟`, a: "نعم، فئة «إيجار طويل الأمد» تعرض إيجارات سنوية. تواصل معنا عبر واتساب وننظم لك المعاينة." },
+        { q: "كيف يتم الدفع؟", a: o.fullOnline ? "تدفع الإقامة كاملة بالبطاقة عبر الإنترنت بأمان. لا شيء تدفعه في المكان: الضيافة تدفع للمضيف بعد وصولك." : "تدفع عبر الإنترنت رسوم الحجز فقط، وتدفع سعر الإقامة للمضيف مباشرة عند وصولك." },
+        ...(long ? [{ q: `هل يمكنني الاستئجار لعدة أشهر في ${c.name}؟`, a: "نعم، فئة «إيجار طويل الأمد» تعرض إيجارات سنوية. تواصل معنا عبر واتساب وننظم لك المعاينة." }] : []),
         { q: "هل المضيفون موثّقون؟", a: "نعم، يرسل كل مضيف وثيقة هويته ويراجعه فريقنا قبل النشر." },
       ],
       cta: `عرض أماكن السكن في ${c.name}`,
       all: `كل أماكن السكن في ${c.name}`,
     };
   return {
-    title: `Location d'appartements et chambres à ${c.name}, Maroc — Al-Diyafa`,
-    description: `Appartements, chambres et locations longue durée à ${c.name}, près de ${c.near}. Hôtes vérifiés, distance au centre-ville indiquée, réservation simple.`,
+    title: `Location d'appartements et chambres à ${c.name}, ${c.country} — Al-Diyafa`,
+    description: `Appartements, chambres${long ? " et locations longue durée" : ""} à ${c.name}, près de ${c.near}. Hôtes vérifiés, distance au centre-ville indiquée, réservation simple.`,
     h1: `Logement à ${c.name}`,
-    intro: [c.why, `Sur Al-Diyafa, chaque annonce à ${c.name} indique la distance jusqu'au centre-ville et le temps à pied ou en voiture. Vous choisissez entre un appartement entier pour la famille, une chambre, un lit dans un logement réservé aux hommes ou réservé aux femmes, ou une location longue durée.`, "Les hôtes sont vérifiés par notre équipe. Vous payez tout le séjour en ligne, en toute sécurité ; Al-Diyafa paie l'hôte après votre arrivée."],
+    intro: [c.why, `Sur Al-Diyafa, chaque annonce à ${c.name} indique la distance jusqu'au centre-ville et le temps à pied ou en voiture. Vous choisissez entre un appartement entier pour la famille, une chambre${beds ? ", un lit dans un logement réservé aux hommes ou réservé aux femmes" : ""}${long ? ", ou une location longue durée" : ""}.`, o.fullOnline ? "Les hôtes sont vérifiés par notre équipe. Vous payez tout le séjour en ligne, en toute sécurité ; Al-Diyafa paie l'hôte après votre arrivée." : "Les hôtes sont vérifiés par notre équipe. Vous ne payez en ligne que les frais de réservation, le reste est réglé à l'hôte à votre arrivée."],
     faq: [
       { q: `Où loger à ${c.name} ?`, a: `La plupart des voyageurs cherchent un logement près de ${c.near}. Chaque annonce indique sa distance jusqu'au centre-ville.` },
-      { q: "Comment se passe le paiement ?", a: "Au Maroc, vous payez tout le séjour en ligne par carte, en toute sécurité. Rien à payer sur place : Al-Diyafa paie l'hôte après votre arrivée." },
-      { q: `Puis-je louer plusieurs mois à ${c.name} ?`, a: "Oui, la catégorie « Location longue durée » propose des locations à l'année. Vous nous contactez sur WhatsApp et nous organisons la visite." },
+      { q: "Comment se passe le paiement ?", a: o.fullOnline ? "Vous payez tout le séjour en ligne par carte, en toute sécurité. Rien à payer sur place : Al-Diyafa paie l'hôte après votre arrivée." : "Vous payez en ligne uniquement les frais de réservation. Le prix du séjour est payé directement à l'hôte à votre arrivée." },
+      ...(long ? [{ q: `Puis-je louer plusieurs mois à ${c.name} ?`, a: "Oui, la catégorie « Location longue durée » propose des locations à l'année. Vous nous contactez sur WhatsApp et nous organisons la visite." }] : []),
       { q: "Les hôtes sont-ils vérifiés ?", a: "Oui, chaque hôte envoie une pièce d'identité et il est vérifié par notre équipe avant de publier." },
     ],
     cta: `Voir les logements à ${c.name}`,
@@ -236,13 +218,20 @@ function moroccoPage(c: { name: string; near: string; why: string }, l: Locale):
   };
 }
 
-const ma = (c: keyof typeof MA_CITY) => ({ fr: moroccoPage(MA_CITY[c].fr, "fr"), en: moroccoPage(MA_CITY[c].en, "en"), ar: moroccoPage(MA_CITY[c].ar, "ar") });
+const pick = (x: L3, l: Locale) => x[l];
+const brandPage = (p: CityPage, l: Locale): CityPage => ({
+  ...p,
+  title: brandify(p.title, l),
+  description: brandify(p.description, l),
+  intro: p.intro.map((x) => brandify(x, l)),
+  faq: p.faq.map((f) => ({ q: brandify(f.q, l), a: brandify(f.a, l) })),
+});
 
-/** Landing pages of every city (/makkah, /madinah, /tanger, /agadir, /marrakech, /tetouan). */
-export const CITY_PAGES: Record<City, Record<Locale, CityPage>> = {
-  ...HOLY_PAGES,
-  TANGIER: ma("TANGIER"),
-  AGADIR: ma("AGADIR"),
-  MARRAKECH: ma("MARRAKECH"),
-  TETOUAN: ma("TETOUAN"),
-};
+/** Text of the landing page of a city (/makkah, /tanger, /dubai…) in a language. */
+export function cityPage(city: City, l: Locale): CityPage | null {
+  if (city === "MAKKAH" || city === "MADINAH") return brandPage(HOLY_PAGES[city][l], l);
+  const c = cityConfig(city);
+  if (!c) return null;
+  const seo = c.seo ?? { near: c.name, why: c.name };
+  return brandPage(cityPageFrom({ name: pick(c.name, l), near: pick(seo.near, l), why: pick(seo.why, l), country: countryName(countryOf(city), l) }, l, { fullOnline: c.fullOnline }), l);
+}

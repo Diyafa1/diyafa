@@ -1,5 +1,6 @@
 import type { T } from "@/lib/i18n";
-import { COUNTRIES } from "@/lib/cities";
+import { LISTING_TYPES } from "@/config/brand";
+import { COUNTRIES, cityName, countryName } from "@/lib/cities";
 
 export type SearchParams = Record<string, string | undefined>;
 
@@ -11,8 +12,8 @@ export function SearchForm({ t, sp = {}, full = false }: { t: T; sp?: SearchPara
         <span className="label">{t("search.city")}</span>
         <select name="city" className="input" defaultValue={sp.city ?? "MAKKAH"}>
           {COUNTRIES.map((c) => (
-            <optgroup key={c.code} label={t(`country.${c.code}`)}>
-              {c.cities.map((ci) => <option key={ci} value={ci}>{t(`city.${ci}`)}</option>)}
+            <optgroup key={c.code} label={countryName(c.code, t.locale)}>
+              {c.cities.map((ci) => <option key={ci} value={ci}>{cityName(ci, t.locale)}</option>)}
             </optgroup>
           ))}
         </select>
@@ -22,8 +23,8 @@ export function SearchForm({ t, sp = {}, full = false }: { t: T; sp?: SearchPara
         <select name="type" className="input" defaultValue={sp.type ?? ""}>
           <option value="">{t("search.anyType")}</option>
           <option value="SHORT_STAY">{t("type.SHORT_STAY")}</option>
-          <option value="SHARED_BED">{t("type.SHARED_BED")}</option>
-          <option value="LONG_TERM">{t("type.LONG_TERM")}</option>
+          {LISTING_TYPES.includes("SHARED_BED") && <option value="SHARED_BED">{t("type.SHARED_BED")}</option>}
+          {LISTING_TYPES.includes("LONG_TERM") && <option value="LONG_TERM">{t("type.LONG_TERM")}</option>}
         </select>
       </label>
       <label className="block">

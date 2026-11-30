@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cityName } from "@/lib/cities";
 import type { BookingStatus } from "@prisma/client";
 import { requireSection } from "@/lib/auth";
 import { can } from "@/lib/permissions";
@@ -95,7 +96,7 @@ async function NotFound({ t, locale }: { t: Awaited<ReturnType<typeof getT>>["t"
   // What is most often missing (city + type + bed gender)
   const groups = new Map<string, number>();
   for (const r of rows) {
-    const k = [r.city ? t(`city.${r.city}`) : "—", r.type ? t(`type.${r.type}`) : t("search.anyType"), r.gender ? t(`gender.${r.gender}`) : ""].filter(Boolean).join(" · ");
+    const k = [r.city ? cityName(r.city, locale) : "—", r.type ? t(`type.${r.type}`) : t("search.anyType"), r.gender ? t(`gender.${r.gender}`) : ""].filter(Boolean).join(" · ");
     groups.set(k, (groups.get(k) ?? 0) + 1);
   }
   const top = [...groups.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
@@ -115,7 +116,7 @@ async function NotFound({ t, locale }: { t: Awaited<ReturnType<typeof getT>>["t"
                 {rows.map((r) => (
                   <tr key={r.id}>
                     <td>{fmtDay(r.createdAt, locale)}</td>
-                    <td>{r.city ? t(`city.${r.city}`) : "—"}</td>
+                    <td>{r.city ? cityName(r.city, locale) : "—"}</td>
                     <td>{r.type ? t(`type.${r.type}`) : "—"}{r.gender ? ` · ${t(`gender.${r.gender}`)}` : ""}</td>
                     <td>{r.checkIn ? fmtDay(r.checkIn, locale) : "—"}</td>
                     <td>{r.checkOut ? fmtDay(r.checkOut, locale) : r.months ? `${r.months} ${t("search.months").toLowerCase()}` : "—"}</td>

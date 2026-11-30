@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LISTING_TYPES } from "@/config/brand";
 import { CITIES } from "@/lib/cities";
 import { db } from "@/lib/db";
 import { getT } from "@/lib/i18n/server";
@@ -96,7 +97,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
             <table className="table">
               <thead><tr><th></th><th>{t("admin.bookingsCount")}</th><th>{t("admin.revenue")}</th><th>{t("admin.commissions")}</th><th>{t("admin.occupancy")}</th></tr></thead>
               <tbody>
-                {(prefix === "city" ? CITIES : ["SHORT_STAY", "SHARED_BED", "LONG_TERM"]).map((k) => {
+                {(prefix === "city" ? CITIES : LISTING_TYPES).map((k) => {
                   const a = (map as Map<string, { bookings: number; volume: number; commissions: number }>).get(k);
                   return (
                     <tr key={k}>

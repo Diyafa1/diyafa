@@ -272,3 +272,9 @@ Priorités, dans l'ordre :
 - **Maroc** : villes TANGIER, AGADIR, MARRAKECH, TETOUAN (`lib/cities.ts` = liste unique, pays, noms fr/en/ar, slugs). Au Maroc la distance est mesurée jusqu'au **centre-ville** (`HARAM_COORDS` = point de référence ; `refPointKey`). Pages /tanger /agadir /marrakech /tetouan (textes `seo-content.ts`). Accueil : champ « Où allez-vous ? » + une case Arabie saoudite + une case Maroc (`CityPicker`).
 - **Longue durée** : riyals (SAR, par an) à Makkah/Médine, euros (par an) au Maroc (`priceInSAR()` dans money.ts). Les prix saoudiens ont été convertis en € puis remis en SAR (×4,2, arrondi à 100 SAR) → à vérifier dans l'admin.
 - **Maroc = paiement complet en ligne** : `computeQuote(…, fullOnline)` quand la ville n'est pas Makkah/Médine → le voyageur paie tout (prix + 10 %), `payOnSite = 0`, `hostPayout = prix − 20 %` versé par virement (Admin → Versements, après l'arrivée). Annulation : l'hôte garde la même proportion de ce qui n'est pas remboursé. IBAN/RIB demandé dans le profil hôte, obligatoire pour publier un séjour court / lit au Maroc. La longue durée au Maroc reste sans paiement en ligne (WhatsApp).
+
+## Marque blanche (séance 6)
+- Une seule base de code, plusieurs marques : `src/config/brands/<id>.ts` (nom, logo, couleurs, villes/pays, options, textes) ; la marque d'un déploiement = variable **NEXT_PUBLIC_BRAND** (défaut `diyafa`). Liste des marques : `src/config/brand.ts` (BRANDS).
+- `brandify()` remplace « Al-Diyafa / الضيافة » par le nom de la marque dans les textes, e-mails, pages ; couleurs injectées en variables CSS ; icônes dans `BRAND.iconsDir`.
+- Villes = texte (`Listing.city`), définies par marque ; page automatique `/[city]` (slug). `GENERIC_TEXTS` : textes neutres (sans Haram ni rappel religieux) pour les marques sans Makkah/Médine.
+- Démo : marque **Darna** (`darna.ts`) : Maroc, Algérie, Tunisie, Dubaï, couleur terracotta, paiement complet en ligne.

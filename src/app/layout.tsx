@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { BRAND, brandify } from "@/config/brand";
 import "@fontsource-variable/readex-pro";
 import "./globals.css";
 import { getLocale, getT } from "@/lib/i18n/server";
@@ -17,23 +18,28 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: SEO.home[locale].title, template: "%s · Al-Diyafa" },
-    description: SEO.home[locale].description,
-    applicationName: "Al-Diyafa",
+    title: { default: brandify(SEO.home[locale].title, locale), template: `%s · ${BRAND.name.fr}` },
+    description: brandify(SEO.home[locale].description, locale),
+    applicationName: BRAND.name.fr,
     manifest: "/manifest.webmanifest",
-    icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
-    appleWebApp: { capable: true, title: "Al-Diyafa", statusBarStyle: "default" },
-    openGraph: { siteName: "Al-Diyafa الضيافة", images: [{ url: `/icons/og-${locale}.png`, width: 1200, height: 630 }] },
+    icons: { icon: `${BRAND.iconsDir}/icon-192.png`, apple: `${BRAND.iconsDir}/apple-touch-icon.png` },
+    appleWebApp: { capable: true, title: BRAND.name.fr, statusBarStyle: "default" },
+    openGraph: { siteName: `${BRAND.name.fr} ${BRAND.name.ar}`, images: [{ url: `${BRAND.iconsDir}/og-${locale}.png`, width: 1200, height: 630 }] },
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION.trim() } } : {}),
   };
 }
-export const viewport: Viewport = { themeColor: "#7A2E3A", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: BRAND.colors.brand, width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { t, locale } = await getT();
   const user = await getUser();
   return (
     <html lang={locale} dir={dirOf(locale)}>
+      <head>
+        {BRAND.id !== "diyafa" && (
+          <style>{`:root{--color-brand:${BRAND.colors.brand};--color-brand-dark:${BRAND.colors.brandDark};--color-brand-50:${BRAND.colors.brand50};--color-brand-100:${BRAND.colors.brand100}}`}</style>
+        )}
+      </head>
       <body className="flex min-h-screen flex-col">
         <I18nProvider locale={locale}>
           <Header user={user} t={t} locale={locale} />

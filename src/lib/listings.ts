@@ -1,5 +1,6 @@
 import "server-only";
-import type { City, Gender, ListingType, Prisma } from "@prisma/client";
+import type { Gender, ListingType, Prisma } from "@prisma/client";
+import type { City } from "@/lib/cities";
 import { db } from "./db";
 import { ACTIVE_STATUSES, expireStaleHolds } from "./bookings";
 import { addMonths } from "./dates";

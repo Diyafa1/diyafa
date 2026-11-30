@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { LISTING_TYPES } from "@/config/brand";
+import { makeT } from "@/lib/i18n";
+import { BRAND } from "@/config/brand";
 import { CityPicker } from "@/components/CityPicker";
 import { getT } from "@/lib/i18n/server";
 import { featuredListings } from "@/lib/listings";
@@ -13,13 +16,15 @@ import { SEO } from "@/lib/seo-content";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   // Next drops "?lang=" from root URLs, so the language links of the home page are written by <HomeLangLinks />
-  const { alternates: _skip, ...meta } = pageMeta({ path: "/", locale, ...SEO.home[locale], absoluteTitle: true });
+  // Another brand: its own name + tagline, and the subtitle of its home page as description
+  const home = BRAND.id === "diyafa" ? SEO.home[locale] : { title: `${BRAND.name[locale]} — ${BRAND.tagline[locale]}`, description: makeT(locale)("home.subtitle") };
+  const { alternates: _skip, ...meta } = pageMeta({ path: "/", locale, ...home, absoluteTitle: true });
   return meta;
 }
 
 const ORG = [
-  { "@context": "https://schema.org", "@type": "Organization", name: "Al-Diyafa", alternateName: ["الضيافة", "Al Diyafa", "Diyafa"], url: SITE_URL, logo: `${SITE_URL}/icons/icon-512.png` },
-  { "@context": "https://schema.org", "@type": "WebSite", name: "Al-Diyafa", url: SITE_URL, inLanguage: ["fr", "en", "ar"] },
+  { "@context": "https://schema.org", "@type": "Organization", name: BRAND.name.fr, alternateName: [BRAND.name.ar, BRAND.name.en], url: SITE_URL, logo: `${SITE_URL}${BRAND.iconsDir}/icon-512.png` },
+  { "@context": "https://schema.org", "@type": "WebSite", name: BRAND.name.fr, url: SITE_URL, inLanguage: ["fr", "en", "ar"] },
 ];
 
 export const dynamic = "force-dynamic";
@@ -48,7 +53,7 @@ export default async function Home() {
 
       <section className="container-page py-10">
         <div className="mb-6 grid gap-3 sm:grid-cols-3">
-          {(["SHORT_STAY", "SHARED_BED", "LONG_TERM"] as const).map((ty) => (
+          {LISTING_TYPES.map((ty) => (
             <div key={ty} className="card p-4 hover:border-brand">
               <Link href={`/search?type=${ty}`} className="block text-neutral-900 no-underline">
                 <div className="font-medium">{t(`type.${ty}`)}</div>

@@ -1,5 +1,6 @@
 import "server-only";
-import type { Booking, City, ListingType } from "@prisma/client";
+import type { Booking, ListingType } from "@prisma/client";
+import type { City } from "@/lib/cities";
 import { db } from "./db";
 import { addDays, todayUTC } from "./dates";
 

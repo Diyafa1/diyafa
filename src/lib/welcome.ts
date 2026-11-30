@@ -1,5 +1,6 @@
 import "server-only";
 import { sendEmail } from "./email";
+import { BRAND } from "@/config/brand";
 
 type Lang = "fr" | "en" | "ar";
 const lang = (l?: string | null): Lang => (l === "en" || l === "ar" ? l : "fr");
@@ -115,7 +116,103 @@ const HOST: Record<Lang, Mail> = {
   },
 };
 
-const BRAND = "#7A2E3A";
+
+/** Brands without Makkah / Madinah: same e-mails, without pilgrimage, Haram or religious wording. */
+const GENERIC_GUEST: Record<Lang, Mail> = {
+  fr: {
+    ...GUEST.fr,
+    title: (n) => `Bonjour ${n}`,
+    paragraphs: [
+      "Merci d'avoir rejoint Al-Diyafa. Nous sommes ravis de vous aider à trouver le logement idéal pour vos vacances, vos voyages ou vos séjours en famille.",
+      "# Comment ça marche",
+      "1. Choisissez votre logement : appartement, villa, chambre ou lit. La distance au centre-ville et le temps à pied sont indiqués sur chaque annonce.\n2. Réservez et payez en ligne, en toute sécurité.\n3. Vous recevez un e-mail de confirmation avec l'adresse et les horaires.\n4. Profitez de votre séjour : il n'y a rien à payer sur place.",
+      "# Nos règles",
+      "• Messagerie : il est interdit d'échanger un numéro de téléphone, un e-mail ou un lien. Tout passe par Al-Diyafa, pour votre sécurité.\n• Annulation : les conditions de remboursement sont indiquées sur chaque annonce. Lisez-les avant de réserver.\n• Respectez le logement, les voisins et les horaires d'arrivée et de départ.",
+      "Une question ? Répondez simplement à cet e-mail, ou écrivez-nous sur WhatsApp.",
+      "Bon séjour !\nL'équipe Al-Diyafa",
+    ],
+  },
+  en: {
+    ...GUEST.en,
+    title: (n) => `Hello ${n}`,
+    paragraphs: [
+      "Thank you for joining Al-Diyafa. We are happy to help you find the right place for your holidays, your trips or your family stays.",
+      "# How it works",
+      "1. Choose your place: apartment, villa, room or bed. The distance to the city centre and the walking time are shown on every listing.\n2. Book and pay online, securely.\n3. You receive a confirmation e-mail with the address and times.\n4. Enjoy your stay: there is nothing to pay on site.",
+      "# Our rules",
+      "• Messages: sharing a phone number, an e-mail or a link is not allowed. Everything goes through Al-Diyafa, for your safety.\n• Cancellation: refund conditions are shown on each listing. Read them before booking.\n• Respect the home, the neighbours and the check-in and check-out times.",
+      "A question? Simply reply to this e-mail, or message us on WhatsApp.",
+      "Enjoy your stay!\nThe Al-Diyafa team",
+    ],
+  },
+  ar: {
+    ...GUEST.ar,
+    title: (n) => `مرحبًا ${n}`,
+    paragraphs: [
+      "شكرًا لانضمامك إلى الضيافة. يسعدنا أن نساعدك في إيجاد السكن المناسب لعطلتك أو رحلتك أو إقامتك مع العائلة.",
+      "# كيف يعمل الموقع",
+      "1. اختر سكنك: شقة أو فيلا أو غرفة أو سرير. المسافة إلى وسط المدينة والوقت سيرًا موضحان في كل إعلان.\n2. احجز وادفع عبر الإنترنت بأمان.\n3. تصلك رسالة تأكيد فيها العنوان والمواعيد.\n4. استمتع بإقامتك: لا شيء تدفعه في المكان.",
+      "# قواعدنا",
+      "• الرسائل: يُمنع تبادل رقم الهاتف أو البريد الإلكتروني أو الروابط. كل شيء يتم عبر الضيافة حفاظًا على سلامتك.\n• الإلغاء: شروط الاسترداد موضحة في كل إعلان، فاقرأها قبل الحجز.\n• احترم السكن والجيران ومواعيد الوصول والمغادرة.",
+      "لديك سؤال؟ رد على هذه الرسالة، أو راسلنا عبر واتساب.",
+      "إقامة سعيدة!\nفريق الضيافة",
+    ],
+  },
+};
+
+const GENERIC_HOST: Record<Lang, Mail> = {
+  fr: {
+    ...HOST.fr,
+    title: (n) => `Bonjour ${n}`,
+    paragraphs: [
+      "Merci d'avoir rejoint Al-Diyafa. Nous sommes ravis de vous compter parmi nos hôtes.",
+      "Votre profil d'hôte est en cours de vérification par notre équipe. Vous recevrez un e-mail dès qu'il sera validé.",
+      "# Comment ça marche",
+      "1. Vous publiez votre logement avec des photos, le prix et la distance au centre-ville.\n2. Notre équipe vérifie l'annonce, puis la met en ligne.\n3. Le voyageur réserve et paie en ligne. Vous recevez un e-mail avec les détails.\n4. Nous vous versons votre part par virement après l'arrivée du voyageur.",
+      "# Notre commission : 20 %",
+      "Exemple : vous fixez 100 € la nuit, vous recevez 80 € par virement après l'arrivée du voyageur. Vous n'avez rien à encaisser ni à nous verser.",
+      "# Nos règles",
+      "• Des photos et des informations vraies : prix, distance réelle, équipements.\n• Répondre sous 24 h aux demandes de réservation. Sans réponse, la demande est annulée automatiquement.\n• Ne pas annuler une réservation acceptée. Après plusieurs annulations, vos annonces sont suspendues automatiquement.\n• Messagerie : il est interdit d'échanger un numéro de téléphone, un e-mail ou un lien. Tout passe par Al-Diyafa, pour votre sécurité et celle des voyageurs.",
+      "Une question ? Répondez simplement à cet e-mail, ou écrivez-nous sur WhatsApp.",
+      "À très bientôt !\nL'équipe Al-Diyafa",
+    ],
+  },
+  en: {
+    ...HOST.en,
+    title: (n) => `Hello ${n}`,
+    paragraphs: [
+      "Thank you for joining Al-Diyafa. We are happy to have you among our hosts.",
+      "Your host profile is being checked by our team. You will receive an e-mail as soon as it is approved.",
+      "# How it works",
+      "1. You publish your place with photos, the price and the distance to the city centre.\n2. Our team checks the listing, then puts it online.\n3. A traveller books and pays online. You receive an e-mail with the details.\n4. We send you your share by bank transfer after the traveller arrives.",
+      "# Our commission: 20%",
+      "Example: you set 100 € per night, you receive 80 € by bank transfer after the traveller arrives. You have nothing to collect or to pay us.",
+      "# Our rules",
+      "• True photos and information: price, real distance, amenities.\n• Answer booking requests within 24 hours. Without an answer, the request is cancelled automatically.\n• Do not cancel an accepted booking. After several cancellations, your listings are suspended automatically.\n• Messages: sharing a phone number, an e-mail or a link is not allowed. Everything goes through Al-Diyafa, for your safety and the travellers'.",
+      "A question? Simply reply to this e-mail, or message us on WhatsApp.",
+      "See you soon!\nThe Al-Diyafa team",
+    ],
+  },
+  ar: {
+    ...HOST.ar,
+    title: (n) => `مرحبًا ${n}`,
+    paragraphs: [
+      "شكرًا لانضمامك إلى الضيافة. يسعدنا أن تكون من مضيفينا.",
+      "يقوم فريقنا بمراجعة ملفك كمضيف، وستصلك رسالة فور توثيقه.",
+      "# كيف يعمل الموقع",
+      "1. تنشر سكنك مع الصور والسعر والمسافة إلى وسط المدينة.\n2. يراجع فريقنا الإعلان ثم ينشره.\n3. يحجز المسافر ويدفع عبر الإنترنت، وتصلك رسالة بالتفاصيل.\n4. نحوّل لك نصيبك بنكيًا بعد وصول المسافر.",
+      "# عمولتنا: 20%",
+      "مثال: تحدد 100 € لليلة، فتستلم 80 € بتحويل بنكي بعد وصول المسافر. ليس عليك تحصيل أي شيء ولا أن تدفع لنا شيئًا.",
+      "# قواعدنا",
+      "• صور ومعلومات صحيحة: السعر، والمسافة الحقيقية، والمرافق.\n• الرد على طلبات الحجز خلال 24 ساعة، وإلا يُلغى الطلب تلقائيًا.\n• عدم إلغاء حجز مقبول. بعد عدة إلغاءات، تُعلّق إعلاناتك تلقائيًا.\n• الرسائل: يُمنع تبادل رقم الهاتف أو البريد الإلكتروني أو الروابط. كل شيء يتم عبر الضيافة حفاظًا على سلامتك وسلامة المسافرين.",
+      "لديك سؤال؟ رد على هذه الرسالة، أو راسلنا عبر واتساب.",
+      "إلى اللقاء قريبًا!\nفريق الضيافة",
+    ],
+  },
+};
+const HAS_HOLY_CITIES = BRAND.countries.some((c) => c.cities.some((x) => x.refKind !== "center"));
+
+const BRAND_COLOR = "#7A2E3A";
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Branded welcome e-mail: burgundy header, numbered steps, commission box, rules with burgundy bullets, signature. */
@@ -133,7 +230,7 @@ export function renderWelcome(m: Mail, locale: Lang, name: string, url: string):
   for (const p of parts) {
     if (p.startsWith("# ")) {
       section = p.slice(2);
-      html += `<tr><td style="padding:26px 32px 4px;text-align:${align};"><div style="font-size:17px;font-weight:700;color:${BRAND};font-family:${font};">${esc(section)}</div><div style="width:36px;height:3px;background:${BRAND};border-radius:2px;margin-top:8px;${rtl ? "margin-right:0;" : ""}"></div></td></tr>`;
+      html += `<tr><td style="padding:26px 32px 4px;text-align:${align};"><div style="font-size:17px;font-weight:700;color:${BRAND_COLOR};font-family:${font};">${esc(section)}</div><div style="width:36px;height:3px;background:${BRAND_COLOR};border-radius:2px;margin-top:8px;${rtl ? "margin-right:0;" : ""}"></div></td></tr>`;
       continue;
     }
     const lines = p.split("\n");
@@ -142,7 +239,7 @@ export function renderWelcome(m: Mail, locale: Lang, name: string, url: string):
       html += `<tr><td style="padding:10px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${lines
         .map((l, i) => {
           const txt = l.replace(/^\d+\.\s*/, "");
-          return `<tr><td width="40" valign="top" style="padding:8px 0;"><div style="width:30px;height:30px;border-radius:15px;background:${BRAND};color:#fff;font-size:14px;font-weight:700;line-height:30px;text-align:center;font-family:${font};">${i + 1}</div></td><td valign="middle" style="padding:8px 0;font-size:14px;line-height:1.55;color:#404040;text-align:${align};font-family:${font};">${esc(txt)}</td></tr>`;
+          return `<tr><td width="40" valign="top" style="padding:8px 0;"><div style="width:30px;height:30px;border-radius:15px;background:${BRAND_COLOR};color:#fff;font-size:14px;font-weight:700;line-height:30px;text-align:center;font-family:${font};">${i + 1}</div></td><td valign="middle" style="padding:8px 0;font-size:14px;line-height:1.55;color:#404040;text-align:${align};font-family:${font};">${esc(txt)}</td></tr>`;
         })
         .join("")}</table></td></tr>`;
     } else if (lines[0].startsWith("• ")) {
@@ -152,12 +249,12 @@ export function renderWelcome(m: Mail, locale: Lang, name: string, url: string):
           const txt = l.replace(/^•\s*/, "");
           const m2 = txt.match(/^([^:：]{2,40})\s?:\s?(.*)$/);
           const content = m2 ? `<strong style="color:#171717;">${esc(m2[1])}</strong> : ${esc(m2[2])}` : esc(txt);
-          return `<tr><td width="22" valign="top" style="padding:7px 0;"><div style="width:8px;height:8px;border-radius:4px;background:${BRAND};margin-top:7px;"></div></td><td style="padding:7px 0;font-size:14px;line-height:1.55;color:#404040;text-align:${align};font-family:${font};">${content}</td></tr>`;
+          return `<tr><td width="22" valign="top" style="padding:7px 0;"><div style="width:8px;height:8px;border-radius:4px;background:${BRAND_COLOR};margin-top:7px;"></div></td><td style="padding:7px 0;font-size:14px;line-height:1.55;color:#404040;text-align:${align};font-family:${font};">${content}</td></tr>`;
         })
         .join("")}</table></td></tr>`;
     } else if (/20\s?%/.test(section) && /100/.test(p)) {
       // commission: example in a light burgundy box
-      html += `<tr><td style="padding:12px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f0f2;border-radius:14px;border:1px solid #ecd9dd;"><tr><td style="padding:16px 18px;font-size:14px;line-height:1.6;color:#404040;text-align:${align};font-family:${font};">${esc(p).replace(/(\d+\s?€)/g, '<strong style="color:' + BRAND + ';font-size:16px;">$1</strong>')}</td></tr></table></td></tr>`;
+      html += `<tr><td style="padding:12px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f0f2;border-radius:14px;border:1px solid #ecd9dd;"><tr><td style="padding:16px 18px;font-size:14px;line-height:1.6;color:#404040;text-align:${align};font-family:${font};">${esc(p).replace(/(\d+\s?€)/g, '<strong style="color:' + BRAND_COLOR + ';font-size:16px;">$1</strong>')}</td></tr></table></td></tr>`;
     } else {
       html += `<tr><td style="padding:12px 32px 0;font-size:15px;line-height:1.65;color:#404040;text-align:${align};font-family:${font};">${esc(p).replace(/\n/g, "<br>")}</td></tr>`;
     }
@@ -173,19 +270,19 @@ export function renderWelcome(m: Mail, locale: Lang, name: string, url: string):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1f2;padding:24px 12px;">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #ebe3e5;" dir="${dir}">
-  <tr><td style="background:${BRAND};padding:34px 32px 30px;text-align:center;">
-    <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td style="background:#ffffff;border-radius:16px;width:60px;height:60px;text-align:center;vertical-align:middle;color:${BRAND};font-size:34px;font-weight:700;line-height:60px;font-family:${font};">ض</td></tr></table>
+  <tr><td style="background:${BRAND_COLOR};padding:34px 32px 30px;text-align:center;">
+    <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td style="background:#ffffff;border-radius:16px;width:60px;height:60px;text-align:center;vertical-align:middle;color:${BRAND_COLOR};font-size:34px;font-weight:700;line-height:60px;font-family:${font};">ض</td></tr></table>
     <div style="margin-top:12px;font-size:15px;letter-spacing:1px;color:#f3dfe3;font-family:${font};">AL-DIYAFA · الضيافة</div>
     <h1 style="margin:16px 0 0;font-size:24px;line-height:1.4;color:#ffffff;font-weight:600;font-family:${font};">${esc(title)}</h1>
     <div style="margin-top:8px;font-size:22px;">🤍</div>
   </td></tr>
   ${html}
   <tr><td style="padding:28px 32px 6px;text-align:center;">
-    <a href="${esc(url)}" style="display:inline-block;background:${BRAND};color:#ffffff;text-decoration:none;font-weight:600;font-size:16px;padding:15px 30px;border-radius:12px;font-family:${font};">${esc(m.button)}</a>
+    <a href="${esc(url)}" style="display:inline-block;background:${BRAND_COLOR};color:#ffffff;text-decoration:none;font-weight:600;font-size:16px;padding:15px 30px;border-radius:12px;font-family:${font};">${esc(m.button)}</a>
   </td></tr>
   <tr><td style="padding:24px 32px 30px;text-align:center;">
     <div style="font-size:15px;color:#404040;font-style:${rtl ? "normal" : "italic"};font-family:${font};">${esc(sig1)}</div>
-    <div style="margin-top:6px;font-size:16px;font-weight:700;color:${BRAND};font-family:${font};">${esc(sig2 ?? "")}</div>
+    <div style="margin-top:6px;font-size:16px;font-weight:700;color:${BRAND_COLOR};font-family:${font};">${esc(sig2 ?? "")}</div>
   </td></tr>
 </table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;"><tr><td style="padding:16px 8px;text-align:center;font-size:12px;color:#8a8a8a;font-family:${font};">
@@ -204,5 +301,5 @@ async function send(set: Record<Lang, Mail>, u: { email: string; name: string; l
   await sendEmail(u.email, m.subject, text, html).catch((e) => console.error("[welcome]", e));
 }
 
-export const sendGuestWelcome = (u: { email: string; name: string; locale?: string | null }) => send(GUEST, u);
-export const sendHostWelcome = (u: { email: string; name: string; locale?: string | null }) => send(HOST, u);
+export const sendGuestWelcome = (u: { email: string; name: string; locale?: string | null }) => send(HAS_HOLY_CITIES ? GUEST : GENERIC_GUEST, u);
+export const sendHostWelcome = (u: { email: string; name: string; locale?: string | null }) => send(HAS_HOLY_CITIES ? HOST : GENERIC_HOST, u);

@@ -1,5 +1,6 @@
 import type { Listing } from "@prisma/client";
-import { COUNTRIES } from "@/lib/cities";
+import { LISTING_TYPES } from "@/config/brand";
+import { COUNTRIES, cityName, countryName } from "@/lib/cities";
 import { SubmitButton } from "@/components/SubmitButton";
 import type { T, TKey } from "@/lib/i18n";
 import { AMENITIES } from "@/lib/amenities";
@@ -15,7 +16,7 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t("search.type")}>
             <select name="type" className="input" defaultValue={l?.type ?? "SHORT_STAY"} disabled={!!l}>
-              {(["SHORT_STAY", "SHARED_BED", "LONG_TERM"] as const).map((ty) => <option key={ty} value={ty}>{t(`type.${ty}`)}</option>)}
+              {LISTING_TYPES.map((ty) => <option key={ty} value={ty}>{t(`type.${ty}`)}</option>)}
             </select>
             {l && <input type="hidden" name="type" value={l.type} />}
           </Field>
@@ -31,8 +32,8 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
           <Field label={t("search.city")}>
             <select name="city" className="input" defaultValue={l?.city ?? "MAKKAH"}>
               {COUNTRIES.map((c) => (
-            <optgroup key={c.code} label={t(`country.${c.code}`)}>
-              {c.cities.map((ci) => <option key={ci} value={ci}>{t(`city.${ci}`)}</option>)}
+            <optgroup key={c.code} label={countryName(c.code, t.locale)}>
+              {c.cities.map((ci) => <option key={ci} value={ci}>{cityName(ci, t.locale)}</option>)}
             </optgroup>
           ))}
             </select>

@@ -1,11 +1,12 @@
 "use server";
 import { redirect } from "next/navigation";
-import { CITIES, cityName, isCity, isHolyCity } from "@/lib/cities";
+import { CITIES, cityName, isCity, isFullOnline } from "@/lib/cities";
 import { after } from "next/server";
 import { sendHostWelcome } from "@/lib/welcome";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import type { City, ListingType, CancellationPolicy, Gender } from "@prisma/client";
+import type { ListingType, CancellationPolicy, Gender } from "@prisma/client";
+import type { City } from "@/lib/cities";
 import { requireRole, requireUser, startSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { int, num, str } from "@/lib/forms";
@@ -294,7 +295,7 @@ export async function submitListingAction(formData: FormData) {
     redirect(`/host/listings/${l.id}?error=price`);
   }
   // Morocco (paid in full online): we need the host's bank details to send their share (long-term = no online payment)
-  if (!isHolyCity(l.city) && l.type !== "LONG_TERM") {
+  if (isFullOnline(l.city) && l.type !== "LONG_TERM") {
     const prof = await db.hostProfile.findUnique({ where: { userId: user.id }, select: { iban: true } });
     if (!prof?.iban) redirect(`/host/listings/${l.id}?error=iban`);
   }

@@ -31,16 +31,6 @@ enum ReviewState {
   REJECTED
 }
 
-enum City {
-  MAKKAH
-  MADINAH
-  // Morocco
-  TANGIER
-  AGADIR
-  MARRAKECH
-  TETOUAN
-}
-
 enum ListingType {
   LONG_TERM
   SHORT_STAY
@@ -150,7 +140,7 @@ model Listing {
   hostId             String
   host               User               @relation("HostListings", fields: [hostId], references: [id], onDelete: Cascade)
   type               ListingType
-  city               City
+  city               String // city id from the brand configuration (src/config/brands)
   title              String
   description        String
   address            String
@@ -455,7 +445,7 @@ model AppSetting {
 /// Searches that found nothing: shows the owner what travellers want and Diyafa does not have yet.
 model SearchLog {
   id        String       @id @default(cuid())
-  city      City?
+  city      String?
   type      ListingType?
   gender    Gender?
   checkIn   DateTime?    @db.Date
