@@ -1,7 +1,7 @@
 import type { Dict } from "./en";
 export const ar: Dict = {
   "app.name": "الضيافة",
-  "app.tagline": "سكن في مكة المكرمة والمدينة المنورة والمغرب",
+  "app.tagline": "كرم الضيافة أينما ذهبت",
   "nav.home": "الرئيسية",
   "nav.search": "بحث",
   "nav.trips": "حجوزاتي",
@@ -59,8 +59,8 @@ export const ar: Dict = {
   "rstatus.APPROVED": "مقبول",
   "rstatus.REJECTED": "مرفوض",
 
-  "home.title": "إقامتك في مكة والمدينة والمغرب",
-  "home.subtitle": "شقق وغرف وأسرّة قرب الحرم وفي أجمل مدن المغرب، من مضيفين موثّقين.",
+  "home.title": "إقامتك أينما ذهبت",
+  "home.subtitle": "شقق وغرف وأسرّة لدى مضيفين موثّقين: قرب الحرم في مكة والمدينة، وفي أجمل مدن المغرب.",
   "home.whereTo": "إلى أين تذهب؟ اكتب اسم المدينة…",
   "home.noCity": "المدينة غير متوفرة بعد. قريبًا إن شاء الله!",
   "home.chooseCity": "اختر مدينتك",

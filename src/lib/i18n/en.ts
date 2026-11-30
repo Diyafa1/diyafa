@@ -1,6 +1,6 @@
 export const en = {
   "app.name": "Al-Diyafa",
-  "app.tagline": "Stays in Makkah, Madinah and Morocco",
+  "app.tagline": "Hospitality, wherever you go",
   "nav.home": "Home",
   "nav.search": "Search",
   "nav.trips": "My bookings",
@@ -58,8 +58,8 @@ export const en = {
   "rstatus.APPROVED": "Approved",
   "rstatus.REJECTED": "Rejected",
 
-  "home.title": "Your stay in Makkah, Madinah and Morocco",
-  "home.subtitle": "Apartments, rooms and beds near the Haram and in Morocco's most beautiful cities, from verified hosts.",
+  "home.title": "Your stay, wherever you go",
+  "home.subtitle": "Apartments, rooms and beds from verified hosts: near the Haram in Makkah and Madinah, and in Morocco's most beautiful cities.",
   "home.whereTo": "Where are you going? Type a city…",
   "home.noCity": "City not available yet. Coming soon, in sha Allah!",
   "home.chooseCity": "Choose your city",

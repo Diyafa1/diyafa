@@ -1,7 +1,7 @@
 import type { Dict } from "./en";
 export const fr: Dict = {
   "app.name": "Al-Diyafa",
-  "app.tagline": "Logements à Makkah, Médine et au Maroc",
+  "app.tagline": "L'hospitalité, où que vous alliez",
   "nav.home": "Accueil",
   "nav.search": "Rechercher",
   "nav.trips": "Mes réservations",
@@ -59,8 +59,8 @@ export const fr: Dict = {
   "rstatus.APPROVED": "Validé",
   "rstatus.REJECTED": "Refusé",
 
-  "home.title": "Votre séjour à Makkah, Médine et au Maroc",
-  "home.subtitle": "Appartements, chambres et lits près du Haram et dans les plus belles villes du Maroc, chez des hôtes vérifiés.",
+  "home.title": "Votre séjour, où que vous alliez",
+  "home.subtitle": "Appartements, chambres et lits chez des hôtes vérifiés : près du Haram à Makkah et Médine, et dans les plus belles villes du Maroc.",
   "home.whereTo": "Où allez-vous ? Tapez une ville…",
   "home.noCity": "Ville pas encore disponible. Bientôt in sha Allah !",
   "home.chooseCity": "Choisissez votre ville",

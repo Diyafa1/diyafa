@@ -6,9 +6,9 @@ type Page = { title: string; description: string };
 /** Search-engine texts for the main pages (what Google shows in its results). */
 export const SEO: Record<"home" | "search" | "help" | "contact" | "terms" | "privacy" | "register" | "login", Record<Locale, Page>> = {
   home: {
-    fr: { title: "Al-Diyafa — Logement à Makkah et Médine près du Haram", description: "Appartements, chambres, lits pas chers et locations longue durée à Makkah (La Mecque), Médine, près du Haram, et au Maroc : Tanger, Marrakech, Agadir, Tétouan. Réservation simple, hôtes vérifiés." },
-    en: { title: "Al-Diyafa — Stays in Makkah & Madinah near the Haram", description: "Apartments, rooms, affordable beds and long-term rentals in Makkah and Madinah near the Haram, and in Morocco: Tangier, Marrakesh, Agadir, Tetouan. Easy booking, verified hosts." },
-    ar: { title: "الضيافة — سكن في مكة والمدينة قرب الحرم", description: "شقق وغرف وأسرّة بأسعار مناسبة وإيجار طويل الأمد في مكة المكرمة والمدينة المنورة قرب الحرم، وفي المغرب: طنجة ومراكش وأكادير وتطوان. حجز سهل ومضيفون موثّقون." },
+    fr: { title: "Al-Diyafa — L'hospitalité, où que vous alliez", description: "Appartements, chambres, lits pas chers et locations longue durée à Makkah (La Mecque), Médine, près du Haram, et au Maroc : Tanger, Marrakech, Agadir, Tétouan. Réservation simple, hôtes vérifiés." },
+    en: { title: "Al-Diyafa — Hospitality, wherever you go", description: "Apartments, rooms, affordable beds and long-term rentals in Makkah and Madinah near the Haram, and in Morocco: Tangier, Marrakesh, Agadir, Tetouan. Easy booking, verified hosts." },
+    ar: { title: "الضيافة — كرم الضيافة أينما ذهبت", description: "شقق وغرف وأسرّة بأسعار مناسبة وإيجار طويل الأمد في مكة المكرمة والمدينة المنورة قرب الحرم، وفي المغرب: طنجة ومراكش وأكادير وتطوان. حجز سهل ومضيفون موثّقون." },
   },
   search: {
     fr: { title: "Rechercher un logement à Makkah ou Médine", description: "Comparez les logements près du Haram à Makkah et Médine : prix, distance à pied, appartements, lits pour hommes ou pour femmes." },
