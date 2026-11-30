@@ -20,7 +20,7 @@ export function alternates(path: string, locale: Locale): Metadata["alternates"]
 
 /** Title, description, language versions and social preview for a public page. */
 export function pageMeta(o: { path: string; locale: Locale; title: string; description: string; image?: string; absoluteTitle?: boolean }): Metadata {
-  const images = [{ url: o.image ?? `${SITE_URL}/icons/og.png`, width: o.image ? undefined : 1200, height: o.image ? undefined : 630 }];
+  const images = [{ url: o.image ?? `${SITE_URL}/icons/og-${o.locale}.png`, width: o.image ? undefined : 1200, height: o.image ? undefined : 630 }];
   return {
     title: o.absoluteTitle ? { absolute: o.title } : o.title,
     description: o.description,

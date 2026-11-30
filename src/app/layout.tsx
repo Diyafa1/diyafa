@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     manifest: "/manifest.webmanifest",
     icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
     appleWebApp: { capable: true, title: "Al-Diyafa", statusBarStyle: "default" },
-    openGraph: { siteName: "Al-Diyafa الضيافة", images: [{ url: "/icons/og.png", width: 1200, height: 630 }] },
+    openGraph: { siteName: "Al-Diyafa الضيافة", images: [{ url: `/icons/og-${locale}.png`, width: 1200, height: 630 }] },
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION.trim() } } : {}),
   };
 }
