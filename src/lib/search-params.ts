@@ -1,8 +1,8 @@
-import type { City, ListingType } from "@prisma/client";
+import type { ListingType } from "@prisma/client";
 import type { SearchFilters } from "./listings";
 import { parseDay } from "./dates";
 
-const CITIES = ["MAKKAH", "MADINAH"];
+import { isCity } from "@/lib/cities";
 const TYPES = ["LONG_TERM", "SHORT_STAY", "SHARED_BED"];
 const SORTS = ["distance", "priceAsc", "priceDesc", "rating"];
 
@@ -23,7 +23,7 @@ export function parseSearch(sp: Record<string, string | undefined>): SearchFilte
   let checkOut = day(sp.checkOut);
   if (checkIn && checkOut && checkOut <= checkIn) checkOut = undefined;
   return {
-    city: CITIES.includes(sp.city ?? "") ? (sp.city as City) : undefined,
+    city: isCity(sp.city) ? sp.city : undefined,
     type: TYPES.includes(sp.type ?? "") ? (sp.type as ListingType) : undefined,
     checkIn,
     checkOut,

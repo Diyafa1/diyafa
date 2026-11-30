@@ -1,4 +1,5 @@
 import type { Listing } from "@prisma/client";
+import { COUNTRIES } from "@/lib/cities";
 import { SubmitButton } from "@/components/SubmitButton";
 import type { T, TKey } from "@/lib/i18n";
 import { AMENITIES } from "@/lib/amenities";
@@ -29,8 +30,11 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
           )}
           <Field label={t("search.city")}>
             <select name="city" className="input" defaultValue={l?.city ?? "MAKKAH"}>
-              <option value="MAKKAH">{t("city.MAKKAH")}</option>
-              <option value="MADINAH">{t("city.MADINAH")}</option>
+              {COUNTRIES.map((c) => (
+            <optgroup key={c.code} label={t(`country.${c.code}`)}>
+              {c.cities.map((ci) => <option key={ci} value={ci}>{t(`city.${ci}`)}</option>)}
+            </optgroup>
+          ))}
             </select>
           </Field>
         </div>

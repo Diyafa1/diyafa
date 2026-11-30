@@ -1,4 +1,5 @@
 import "server-only";
+import { cityName } from "./cities";
 import type { Booking, Listing, ListingPhoto, User, Bed, Room } from "@prisma/client";
 import { sendBrandEmail } from "./email";
 import { absoluteUrl, type EmailLocale } from "./email-layout";
@@ -14,7 +15,7 @@ const loc = (u: { locale?: string | null }): EmailLocale => (u.locale === "ar" |
 const app = () => (process.env.APP_URL || "http://localhost:3000").replace(/\/+$/, "");
 const fmtDate = (d: Date, l: EmailLocale) =>
   new Intl.DateTimeFormat(l === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : l === "fr" ? "fr-FR" : "en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
-const city = (c: string, l: EmailLocale) => (c === "MAKKAH" ? { fr: "Makkah", en: "Makkah", ar: "مكة المكرمة" } : { fr: "Madinah", en: "Madinah", ar: "المدينة المنورة" })[l];
+const city = (c: string, l: EmailLocale) => cityName(c, l);
 
 const T = {
   fr: {
@@ -29,7 +30,7 @@ const T = {
     requestedI: "Votre acompte est bien reçu. L'hôte a 24 heures pour accepter ; s'il refuse ou ne répond pas, l'acompte vous est remboursé intégralement.",
     acceptedS: (c: string) => `Demande acceptée ✅ ${c}`, acceptedT: "Bonne nouvelle : l'hôte a accepté votre demande",
     declinedS: (c: string) => `Demande non acceptée ${c}`, declinedT: "L'hôte n'a pas pu accepter votre demande",
-    declinedI: "Votre acompte vous est remboursé intégralement. D'autres logements vous attendent près du Haram.",
+    declinedI: "Votre acompte vous est remboursé intégralement. D'autres logements vous attendent sur Al-Diyafa.",
     search: "Voir d'autres logements",
     cancelledS: (c: string) => `Réservation annulée ${c}`, cancelledT: "Votre réservation a été annulée",
     cancelledHostT: "Une réservation a été annulée",
@@ -56,7 +57,7 @@ const T = {
     requestedI: "Your deposit has been received. The host has 24 hours to accept; if they decline or do not answer, your deposit is refunded in full.",
     acceptedS: (c: string) => `Request accepted ✅ ${c}`, acceptedT: "Good news: the host accepted your request",
     declinedS: (c: string) => `Request not accepted ${c}`, declinedT: "The host could not accept your request",
-    declinedI: "Your deposit is refunded in full. Other places near the Haram are waiting for you.",
+    declinedI: "Your deposit is refunded in full. Other places are waiting for you on Al-Diyafa.",
     search: "See other places",
     cancelledS: (c: string) => `Booking cancelled ${c}`, cancelledT: "Your booking has been cancelled",
     cancelledHostT: "A booking has been cancelled",
@@ -83,7 +84,7 @@ const T = {
     requestedI: "تم استلام العربون. أمام المضيف 24 ساعة للقبول، وإذا رفض أو لم يرد يُعاد إليك العربون كاملًا.",
     acceptedS: (c: string) => `تم قبول الطلب ✅ ${c}`, acceptedT: "خبر سار: قبل المضيف طلبك",
     declinedS: (c: string) => `لم يُقبل الطلب ${c}`, declinedT: "لم يتمكن المضيف من قبول طلبك",
-    declinedI: "يُعاد إليك العربون كاملًا. تنتظرك أماكن أخرى قرب الحرم.",
+    declinedI: "يُعاد إليك العربون كاملًا. تنتظرك أماكن أخرى على الضيافة.",
     search: "عرض أماكن أخرى",
     cancelledS: (c: string) => `تم إلغاء الحجز ${c}`, cancelledT: "تم إلغاء حجزك",
     cancelledHostT: "تم إلغاء حجز",

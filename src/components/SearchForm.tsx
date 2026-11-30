@@ -1,4 +1,5 @@
 import type { T } from "@/lib/i18n";
+import { COUNTRIES } from "@/lib/cities";
 
 export type SearchParams = Record<string, string | undefined>;
 
@@ -9,8 +10,11 @@ export function SearchForm({ t, sp = {}, full = false }: { t: T; sp?: SearchPara
       <label className="block lg:col-span-1">
         <span className="label">{t("search.city")}</span>
         <select name="city" className="input" defaultValue={sp.city ?? "MAKKAH"}>
-          <option value="MAKKAH">{t("city.MAKKAH")}</option>
-          <option value="MADINAH">{t("city.MADINAH")}</option>
+          {COUNTRIES.map((c) => (
+            <optgroup key={c.code} label={t(`country.${c.code}`)}>
+              {c.cities.map((ci) => <option key={ci} value={ci}>{t(`city.${ci}`)}</option>)}
+            </optgroup>
+          ))}
         </select>
       </label>
       <label className="block">

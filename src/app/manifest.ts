@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "Al-Diyafa الضيافة",
     short_name: "Al-Diyafa",
-    description: "Logements à Makkah et Médine près du Haram — Stays in Makkah & Madinah — سكن في مكة والمدينة",
+    description: "Logements à Makkah, Médine et au Maroc — Stays in Makkah, Madinah & Morocco — سكن في مكة والمدينة والمغرب",
     start_url: "/?source=app",
     scope: "/",
     display: "standalone",

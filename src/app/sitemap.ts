@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { PUBLIC_LISTING } from "@/lib/listings";
 import { LOCALES } from "@/lib/i18n";
 import { langUrl } from "@/lib/seo";
+import { CITIES, CITY_SLUG } from "@/lib/cities";
 
 export const revalidate = 3600;
 
@@ -16,8 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const listings = await db.listing.findMany({ where: PUBLIC_LISTING, select: { id: true, updatedAt: true }, take: 5000 }).catch(() => []);
   return [
     ...entry("/", 1),
-    ...entry("/makkah", 0.9),
-    ...entry("/madinah", 0.9),
+    ...CITIES.flatMap((c) => entry(`/${CITY_SLUG[c]}`, 0.9)),
     ...entry("/search", 0.7),
     ...listings.flatMap((l) => entry(`/listings/${l.id}`, 0.8, l.updatedAt)),
     ...entry("/register", 0.5),

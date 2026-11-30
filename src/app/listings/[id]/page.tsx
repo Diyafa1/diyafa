@@ -14,7 +14,8 @@ import { AMENITIES } from "@/lib/amenities";
 import { MapView } from "@/components/MapView";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { localizedTexts } from "@/lib/translate";
-import { HARAM_COORDS } from "@/lib/haram";
+import { HARAM_COORDS, refPointKey } from "@/lib/haram";
+import { cityName, countryOf, isHolyCity } from "@/lib/cities";
 import { LongTermContact } from "@/components/LongTermContact";
 import { listingRef, longTermMessage, longTermWhatsApp } from "@/lib/listing-ref";
 import type { TKey } from "@/lib/i18n";
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { t, locale } = await getT();
   const tx = localizedTexts(l, locale);
   const city = t(`city.${l.city}`);
-  const desc = `${t(`type.${l.type}`)} · ${city}${l.distanceToHaramM ? ` · ${l.distanceToHaramM < 1000 ? `${l.distanceToHaramM} m` : `${(l.distanceToHaramM / 1000).toFixed(1)} km`} — Haram` : ""}. ${tx.description}`.replace(/\s+/g, " ").slice(0, 158);
+  const desc = `${t(`type.${l.type}`)} · ${city}${l.distanceToHaramM ? ` · ${l.distanceToHaramM < 1000 ? `${l.distanceToHaramM} m` : `${(l.distanceToHaramM / 1000).toFixed(1)} km`} — ${isHolyCity(l.city) ? "Haram" : t("map.center")}` : ""}. ${tx.description}`.replace(/\s+/g, " ").slice(0, 158);
   return pageMeta({ path: `/listings/${l.id}`, locale, title: `${tx.title} — ${city}`, description: desc, image: l.photos[0]?.url });
 }
 
@@ -73,7 +74,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
     description: tx.description.slice(0, 500),
     url: `${SITE_URL}/listings/${l.id}`,
     image: l.photos.slice(0, 6).map((p) => p.url),
-    address: { "@type": "PostalAddress", addressLocality: l.city === "MAKKAH" ? "Makkah" : "Madinah", addressCountry: "SA", ...(l.neighborhood ? { streetAddress: l.neighborhood } : {}) },
+    address: { "@type": "PostalAddress", addressLocality: cityName(l.city, "en"), addressCountry: countryOf(l.city), ...(l.neighborhood ? { streetAddress: l.neighborhood } : {}) },
     ...(l.latitude && l.longitude ? { geo: { "@type": "GeoCoordinates", latitude: +l.latitude.toFixed(3), longitude: +l.longitude.toFixed(3) } } : {}),
     ...(l.maxGuests ? { occupancy: { "@type": "QuantitativeValue", maxValue: l.maxGuests } } : {}),
     ...(avg ? { aggregateRating: { "@type": "AggregateRating", ratingValue: avg.toFixed(1), reviewCount: l.reviews.length, bestRating: 5 } } : {}),
@@ -111,7 +112,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="space-y-8">
           <section className="space-y-2">
-            <DistanceBadge meters={l.distanceToHaramM} walk={l.walkMinutes} driveMinutes={l.driveMinutes} t={t} />
+            <DistanceBadge meters={l.distanceToHaramM} walk={l.walkMinutes} driveMinutes={l.driveMinutes} city={l.city} t={t} />
             <p className="text-sm text-neutral-600">
               {l.type !== "SHARED_BED" && <>{t("listing.guests", { n: l.maxGuests })} · </>}
               {t("listing.bedrooms", { n: l.bedrooms })} · {t("listing.bathrooms", { n: l.bathrooms })}
@@ -160,7 +161,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
           {l.latitude != null && l.longitude != null && (
             <section>
               <h2 className="mb-2 text-lg">{t("listing.location")}</h2>
-              <MapView center={HARAM_COORDS[l.city]} haramLabel={t(l.city === "MADINAH" ? "map.nabawi" : "map.haram")} points={[{ id: l.id, lat: l.latitude, lng: l.longitude, label: "📍" }]} height={260} />
+              <MapView center={HARAM_COORDS[l.city]} haramLabel={t(refPointKey(l.city))} points={[{ id: l.id, lat: l.latitude, lng: l.longitude, label: "📍" }]} height={260} />
             </section>
           )}
 

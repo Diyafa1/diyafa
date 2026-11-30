@@ -7,7 +7,7 @@ import { SITE_URL, jsonLd, langUrl } from "@/lib/seo";
 import { ListingCard } from "./ListingCard";
 
 /** SEO landing page for one city: useful text + the city's listings + FAQ (also given to Google as structured data). */
-export async function CityLanding({ city, path }: { city: Extract<City, "MAKKAH" | "MADINAH">; path: string }) {
+export async function CityLanding({ city, path }: { city: City; path: string }) {
   const { t, locale } = await getT();
   const c = CITY_PAGES[city][locale];
   const listings = (await searchListings({ city })).slice(0, 12);

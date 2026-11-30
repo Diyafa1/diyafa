@@ -7,7 +7,8 @@ import { SearchForm } from "@/components/SearchForm";
 import { ListingCard } from "@/components/ListingCard";
 import { Empty } from "@/components/ui";
 import { MapView } from "@/components/MapView";
-import { HARAM_COORDS } from "@/lib/haram";
+import { HARAM_COORDS, refPointKey } from "@/lib/haram";
+import { isCity } from "@/lib/cities";
 import { formatListingPrice } from "@/lib/money";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -58,8 +59,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       {showMap && (
         <div className="mb-6">
           <MapView
-            center={HARAM_COORDS[sp.city === "MADINAH" ? "MADINAH" : "MAKKAH"]}
-            haramLabel={t(sp.city === "MADINAH" ? "map.nabawi" : "map.haram")}
+            center={HARAM_COORDS[isCity(sp.city) ? sp.city : "MAKKAH"]}
+            haramLabel={t(refPointKey(isCity(sp.city) ? sp.city : "MAKKAH"))}
             points={results.filter((l) => l.latitude != null && l.longitude != null && (!sp.city || l.city === sp.city)).map((l) => ({ id: l.id, lat: l.latitude!, lng: l.longitude!, label: formatListingPrice(l, l.displayPrice, locale), href: `/listings/${l.id}${q}` }))}
           />
         </div>

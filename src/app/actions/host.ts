@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { CITIES, cityName, isCity } from "@/lib/cities";
 import { after } from "next/server";
 import { sendHostWelcome } from "@/lib/welcome";
 import { revalidatePath } from "next/cache";
@@ -87,7 +88,7 @@ async function parseListingForm(fd: FormData) {
   // distance typed by the host, in metres or kilometres
   const dv = num(fd, "distanceValue");
   let distance = dv === null ? int(fd, "distanceToHaramM") : Math.round(dv * (str(fd, "distanceUnit") === "km" ? 1000 : 1));
-  const validCity = ["MAKKAH", "MADINAH"].includes(city);
+  const validCity = isCity(city);
   if (validCity && lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
     // straight-line × 1.3 approximates walking routes
     distance = Math.round(distanceMeters({ lat, lng }, HARAM_COORDS[city]) * 1.3);
@@ -98,7 +99,7 @@ async function parseListingForm(fd: FormData) {
   };
   const schema = z.object({
     type: z.enum(["LONG_TERM", "SHORT_STAY", "SHARED_BED"]),
-    city: z.enum(["MAKKAH", "MADINAH"]),
+    city: z.enum(CITIES as [City, ...City[]]),
     title: z.string().min(3).max(120),
     description: z.string().min(10).max(5000),
     address: z.string().min(3).max(300),
@@ -294,7 +295,7 @@ export async function submitListingAction(formData: FormData) {
   }
   if (!["DRAFT", "REJECTED"].includes(l.status)) redirect(`/host/listings/${l.id}`);
   await db.listing.update({ where: { id: l.id }, data: { status: "PENDING", rejectionReason: null } });
-  await notifyOwner("🏠 Al-Diyafa — nouvelle annonce à valider", `${l.title}\n${t(l.type)} · ${l.city === "MAKKAH" ? "Makkah" : "Madinah"}\nHôte : ${user.name} (${user.email})\nÀ valider : ${process.env.APP_URL || ""}/admin/listings?status=PENDING`);
+  await notifyOwner("🏠 Al-Diyafa — nouvelle annonce à valider", `${l.title}\n${t(l.type)} · ${cityName(l.city)}\nHôte : ${user.name} (${user.email})\nÀ valider : ${process.env.APP_URL || ""}/admin/listings?status=PENDING`);
   redirect(`/host/listings/${l.id}?submitted=1`);
 }
 

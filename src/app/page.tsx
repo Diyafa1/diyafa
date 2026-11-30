@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CityPicker } from "@/components/CityPicker";
 import { getT } from "@/lib/i18n/server";
 import { featuredListings } from "@/lib/listings";
 import { SearchForm } from "@/components/SearchForm";
@@ -36,12 +37,8 @@ export default async function Home() {
         <div className="container-page py-10 md:py-16">
           <h1 className="max-w-2xl text-3xl leading-tight md:text-5xl">{t("home.title")}</h1>
           <p className="mt-3 max-w-xl text-neutral-600">{t("home.subtitle")}</p>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:max-w-md">
-            {(["MAKKAH", "MADINAH"] as const).map((c) => (
-              <Link key={c} href={c === "MAKKAH" ? "/makkah" : "/madinah"} className="card flex flex-col items-center gap-1 p-4 text-neutral-900 no-underline hover:border-brand">
-                <span className="text-lg font-semibold">{t(`city.${c}`)}</span>
-              </Link>
-            ))}
+          <div className="mt-6">
+            <CityPicker />
           </div>
           <div className="mt-6">
             <SearchForm t={t} />
