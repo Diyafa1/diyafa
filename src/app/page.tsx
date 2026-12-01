@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { demoMode, seedDemo } from "@/lib/demo-seed";
+import { db } from "@/lib/db";
 import { LISTING_TYPES } from "@/config/brand";
 import { makeT } from "@/lib/i18n";
 import { BRAND } from "@/config/brand";
@@ -31,6 +33,8 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const { t, locale } = await getT();
+  // Demo site: never show an empty platform
+  if (demoMode() && (await db.listing.count()) === 0) await seedDemo();
   const featured = await featuredListings(8);
   return (
     <>

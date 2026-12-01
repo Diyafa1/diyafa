@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { DEMO_ACCOUNTS, DEMO_PASSWORD, demoMode, seedDemo } from "@/lib/demo-seed";
 import { trackDemo } from "@/lib/demo-track";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -44,7 +45,12 @@ export async function loginAction(formData: FormData) {
   const email = str(formData, "email").toLowerCase();
   const password = String(formData.get("password") ?? "");
   const next = safeNext(str(formData, "next"), "");
-  const user = await db.user.findUnique({ where: { email } });
+  let user = await db.user.findUnique({ where: { email } });
+  // Demo site: a test account that does not exist yet (demo never filled) → fill the demo, then log in
+  if (!user && demoMode() && password === DEMO_PASSWORD && DEMO_ACCOUNTS.some((a) => a.email === email)) {
+    await seedDemo();
+    user = await db.user.findUnique({ where: { email } });
+  }
   const ok = user ? await verifyPassword(password, user.passwordHash) : false;
   if (!user || !ok) redirect(`/login?error=invalid${next ? `&next=${encodeURIComponent(next)}` : ""}`);
   if (user.status === "SUSPENDED") redirect("/login?error=suspended");

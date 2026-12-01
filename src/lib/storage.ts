@@ -83,6 +83,10 @@ export async function storePublicImage(input: Buffer): Promise<string> {
     throw new UploadError("type");
   }
   const id = crypto.randomUUID();
+  // Demo site without file storage: Vercel cannot keep uploads, so a demo photo is used instead (the flow still works)
+  if (process.env.DEMO_MODE?.trim() === "1" && process.env.STORAGE_PROVIDER?.trim() !== "supabase") {
+    return `/demo/photos/${crypto.randomInt(0, 24)}.webp`;
+  }
   if (useSupabase()) {
     await supabaseUpload("photos", `${id}-sm.webp`, out.thumb, "image/webp");
     await supabaseUpload("photos", `${id}.webp`, out.full, "image/webp");
