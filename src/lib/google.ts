@@ -31,11 +31,21 @@ export async function googleProfileFromCode(code: string): Promise<GoogleProfile
       grant_type: "authorization_code",
     }),
   });
-  if (!tokenRes.ok) return null;
+  if (!tokenRes.ok) {
+    // e.g. "redirect_uri_mismatch" (Google Console vs APP_URL) or "invalid_client" (wrong client ID / secret)
+    console.error(`[google] token exchange refused (${tokenRes.status}): ${(await tokenRes.text().catch(() => "")).slice(0, 300)} — redirect_uri=${googleRedirectUri()}`);
+    return null;
+  }
   const token = await tokenRes.json();
   const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", { headers: { Authorization: `Bearer ${token.access_token}` } });
-  if (!infoRes.ok) return null;
+  if (!infoRes.ok) {
+    console.error(`[google] userinfo refused (${infoRes.status})`);
+    return null;
+  }
   const info = await infoRes.json();
-  if (!info.email || info.email_verified !== true) return null;
+  if (!info.email || info.email_verified !== true) {
+    console.error("[google] e-mail missing or not verified by Google");
+    return null;
+  }
   return { email: String(info.email).toLowerCase(), name: String(info.name || info.email.split("@")[0]).slice(0, 100) };
 }

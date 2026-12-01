@@ -18,11 +18,15 @@ export async function GET(req: Request) {
   try {
     saved = JSON.parse(jar.get(GOOGLE_STATE_COOKIE)?.value ?? "");
   } catch {
+    console.error("[google] state cookie missing (sign-in started on another address, or cookies blocked)");
     return fail();
   }
   jar.delete(GOOGLE_STATE_COOKIE);
   const code = url.searchParams.get("code");
-  if (!code || url.searchParams.get("state") !== saved.state) return fail();
+  if (!code || url.searchParams.get("state") !== saved.state) {
+    console.error(`[google] ${!code ? `no code (${url.searchParams.get("error") ?? "?"})` : "state mismatch"}`);
+    return fail();
+  }
 
   const profile = await googleProfileFromCode(code);
   if (!profile) return fail();
