@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { ensureOwnerAdmin } from "@/lib/admin-emails";
 import { DEMO_ACCOUNTS, DEMO_PASSWORD, demoMode, seedDemo } from "@/lib/demo-seed";
 import { trackDemo } from "@/lib/demo-track";
 import { z } from "zod";
@@ -54,6 +55,7 @@ export async function loginAction(formData: FormData) {
   const ok = user ? await verifyPassword(password, user.passwordHash) : false;
   if (!user || !ok) redirect(`/login?error=invalid${next ? `&next=${encodeURIComponent(next)}` : ""}`);
   if (user.status === "SUSPENDED") redirect("/login?error=suspended");
+  user = await ensureOwnerAdmin(user);
   await startSession(user);
   await trackDemo("login", user.role);
   redirect(next || (user.role === "ADMIN" || user.role === "STAFF" ? "/admin" : user.role === "HOST" ? "/host" : "/"));

@@ -1,4 +1,5 @@
 import { NextResponse, after } from "next/server";
+import { ensureOwnerAdmin } from "@/lib/admin-emails";
 import { sendGuestWelcome } from "@/lib/welcome";
 import { cookies } from "next/headers";
 import { db } from "@/lib/db";
@@ -45,6 +46,7 @@ export async function GET(req: Request) {
     const created = user;
     if (created.role !== "ADMIN" && saved.intent !== "host") after(() => sendGuestWelcome(created));
   }
+  user = await ensureOwnerAdmin(user);
   await startSession(user);
   const dest =
     user.role === "ADMIN" ? "/admin"
