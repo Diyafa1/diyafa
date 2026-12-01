@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { trackDemo } from "@/lib/demo-track";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { endSession, hashPassword, startSession, verifyPassword } from "@/lib/auth";
@@ -48,6 +49,7 @@ export async function loginAction(formData: FormData) {
   if (!user || !ok) redirect(`/login?error=invalid${next ? `&next=${encodeURIComponent(next)}` : ""}`);
   if (user.status === "SUSPENDED") redirect("/login?error=suspended");
   await startSession(user);
+  await trackDemo("login", user.role);
   redirect(next || (user.role === "ADMIN" || user.role === "STAFF" ? "/admin" : user.role === "HOST" ? "/host" : "/"));
 }
 

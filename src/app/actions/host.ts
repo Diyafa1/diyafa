@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { trackDemo } from "@/lib/demo-track";
 import { CITIES, cityName, isCity, isFullOnline } from "@/lib/cities";
 import { after } from "next/server";
 import { sendHostWelcome } from "@/lib/welcome";
@@ -172,6 +173,7 @@ export async function createListingAction(formData: FormData) {
   if (hasContact(p.data.title, p.data.description, p.data.rules, p.data.neighborhood)) redirect("/host/listings/new?error=contact");
   const l = await db.listing.create({ data: { ...p.data, hostId: user.id, status: "DRAFT" } });
   await translateListing(l.id);
+  await trackDemo("listing", l.title);
   redirect(`/host/listings/${l.id}?saved=1`);
 }
 

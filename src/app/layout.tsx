@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { demoMode } from "@/lib/demo-seed";
+import { demoVisitorId } from "@/lib/demo-track";
+import { DemoGate, DemoTracker } from "@/components/DemoGate";
 import { BRAND, brandify } from "@/config/brand";
 import "@fontsource-variable/readex-pro";
 import "./globals.css";
@@ -33,6 +36,8 @@ export const viewport: Viewport = { themeColor: BRAND.colors.brand, width: "devi
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { t, locale } = await getT();
   const user = await getUser();
+  const demo = demoMode();
+  const visitor = demo ? await demoVisitorId() : null;
   return (
     <html lang={locale} dir={dirOf(locale)}>
       <head>
@@ -51,6 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <MobileNav user={user} t={t} />
           <WhatsAppHelp t={t} />
           <PwaRegister />
+          {demo && (visitor ? <DemoTracker /> : <DemoGate brandName={BRAND.name.fr} />)}
           <InstallApp />
         </I18nProvider>
       </body>

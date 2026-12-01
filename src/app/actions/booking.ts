@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { trackDemo } from "@/lib/demo-track";
 import { revalidatePath } from "next/cache";
 import { getUser, requireUser } from "@/lib/auth";
 import { BookingError, cancelBooking, createBooking, markPaymentFailed, markPaymentPaid } from "@/lib/bookings";
@@ -30,6 +31,7 @@ export async function bookAction(_: ActionState, formData: FormData): Promise<Ac
     console.error(e);
     return { error: "generic" };
   }
+  await trackDemo("booking", str(formData, "listingId"));
   redirect(url);
 }
 
@@ -50,6 +52,7 @@ export async function testPayAction(formData: FormData) {
     if (e instanceof BookingError) redirect(`/trips/${payment.bookingId}?pay=${e.code}`);
     throw e;
   }
+  await trackDemo("payment", payment.bookingId);
   redirect(`/trips/${payment.bookingId}?pay=success`);
 }
 

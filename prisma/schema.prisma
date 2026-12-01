@@ -458,3 +458,28 @@ model SearchLog {
 
   @@index([createdAt])
 }
+
+/// Demo site only: prospects who tried the demo (kept when the demo data is reset).
+model DemoVisitor {
+  id         String      @id @default(cuid())
+  name       String
+  company    String?
+  email      String
+  phone      String?
+  createdAt  DateTime    @default(now())
+  lastSeenAt DateTime    @default(now())
+  events     DemoEvent[]
+}
+
+/// What a demo visitor did: page views and key actions (login, booking, listing…).
+model DemoEvent {
+  id        String      @id @default(cuid())
+  visitorId String
+  visitor   DemoVisitor @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  kind      String // "view" | "login" | "booking" | "listing" | "message" | "reset" | …
+  path      String?
+  detail    String?
+  createdAt DateTime    @default(now())
+
+  @@index([visitorId, createdAt])
+}
