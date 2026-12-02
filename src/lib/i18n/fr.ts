@@ -308,6 +308,8 @@ export const fr: Dict = {
   "lf.policy": "Politique d'annulation",
   "lf.photos": "Photos",
   "lf.addPhotos": "Ajouter des photos",
+  "lf.photosNext": "Vous ajouterez les photos juste après avoir enregistré l'annonce.",
+  "lf.addPhotosNow": "📷 Ajoutez maintenant au moins une photo : sans photo, l'annonce ne peut pas être publiée.",
   "lf.photosHint": "JPG, PNG ou WebP. Vos photos sont réduites automatiquement pour un site rapide. La première photo est la couverture.",
   "lf.uploading": "Envoi {done}/{total}…",
   "lf.uploadFailed": "{n} photo(s) n'ont pas pu être envoyées. Réessayez.",

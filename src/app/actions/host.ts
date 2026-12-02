@@ -174,7 +174,7 @@ export async function createListingAction(formData: FormData) {
   const l = await db.listing.create({ data: { ...p.data, hostId: user.id, status: "DRAFT" } });
   await translateListing(l.id);
   await trackDemo("listing", l.title);
-  redirect(`/host/listings/${l.id}?saved=1`);
+  redirect(`/host/listings/${l.id}?saved=1#photos`);
 }
 
 export async function updateListingAction(formData: FormData) {

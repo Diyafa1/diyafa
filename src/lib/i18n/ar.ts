@@ -308,6 +308,8 @@ export const ar: Dict = {
   "lf.policy": "سياسة الإلغاء",
   "lf.photos": "الصور",
   "lf.addPhotos": "إضافة صور",
+  "lf.photosNext": "ستضيف الصور مباشرة بعد حفظ الإعلان.",
+  "lf.addPhotosNow": "📷 أضف الآن صورة واحدة على الأقل: بدون صور لا يمكن نشر الإعلان.",
   "lf.photosHint": "JPG أو PNG أو WebP. يتم تصغير الصور تلقائيًا ليبقى الموقع سريعًا. الصورة الأولى هي الغلاف.",
   "lf.uploading": "جارٍ الرفع {done}/{total}…",
   "lf.uploadFailed": "تعذّر رفع {n} صورة. حاول مرة أخرى.",

@@ -130,6 +130,7 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
           </div>
         </fieldset>
       </section>
+      {!l && <p className="text-sm text-neutral-600">📷 {t("lf.photosNext")}</p>}
       <SubmitButton className="btn-primary w-full sm:w-auto">{t("lf.save")}</SubmitButton>
     </form>
     </CityScope>

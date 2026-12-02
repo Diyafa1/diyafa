@@ -52,8 +52,9 @@ export default async function EditListing({ params, searchParams }: { params: Pr
         <Link href={`/listings/${l.id}`} className="btn-ghost no-underline">{t("host.view")}</Link>
       </div>
 
-      <section className="card space-y-3 p-4">
+      <section id="photos" className="card scroll-mt-24 space-y-3 p-4">
         <h2 className="text-lg">{t("lf.photos")}</h2>
+        {l.photos.length === 0 && <p className="alert-brand">{t("lf.addPhotosNow")}</p>}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {l.photos.map((p, i) => (
             <div key={p.id} className="space-y-1">

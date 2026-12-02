@@ -307,6 +307,8 @@ export const en = {
   "lf.policy": "Cancellation policy",
   "lf.photos": "Photos",
   "lf.addPhotos": "Add photos",
+  "lf.photosNext": "You will add the photos right after saving the listing.",
+  "lf.addPhotosNow": "📷 Now add at least one photo: without photos, the listing cannot be published.",
   "lf.photosHint": "JPG, PNG or WebP. Photos are resized automatically to keep the site fast. The first photo is the cover.",
   "lf.uploading": "Uploading {done}/{total}…",
   "lf.uploadFailed": "{n} photo(s) could not be uploaded. Please try again.",
