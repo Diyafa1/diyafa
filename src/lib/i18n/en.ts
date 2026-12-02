@@ -68,7 +68,7 @@ export const en = {
   "home.why1": "Hosts verified by Al-Diyafa",
   "home.why2": "Walking distance to the Haram or the city centre shown on every listing",
   "home.why3": "Separate rooms for men and women",
-  "home.hostCta": "Do you own a property in Makkah or Madinah?",
+  "home.hostCta": "Do you have a place to rent out?",
   "home.hostCtaBtn": "List it on Al-Diyafa",
 
   "search.city": "City",
@@ -450,7 +450,7 @@ export const en = {
   "book.err.promo_invalid": "This promo code is not valid.",
   "ref.title": "Invite your friends 🎁",
   "ref.intro": "Share your link: your friends get 10% off their first stay, and you receive a 10% code as soon as they book.",
-  "ref.share": "I recommend Al-Diyafa for your stay in Makkah and Madinah: 10% off your first booking with my link",
+  "ref.share": "I recommend Al-Diyafa for your next stay: 10% off your first booking with my link",
   "ref.whatsapp": "Share on WhatsApp",
   "msg.rules": "🤲 Reminder: fear Allah and respect Al-Diyafa's rules. Exchanging phone numbers, e-mails or links in the messages is not allowed. Everything happens here, for everyone's safety.",
   "msg.blocked": "Your message was not sent: it contains a number, an e-mail or a link, which is not allowed. Fear Allah and respect the rules. The host's address and contact are given once the booking is confirmed.",

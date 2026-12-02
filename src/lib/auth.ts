@@ -23,7 +23,9 @@ export async function startSession(user: Pick<User, "id" | "role">) {
 }
 
 export async function endSession() {
-  (await cookies()).delete(SESSION_COOKIE);
+  const jar = await cookies();
+  jar.delete(SESSION_COOKIE);
+  jar.delete("diyafa_act_as"); // also leave any "manage this account" mode
 }
 
 /** Current user, re-read from the database on every request (so suspensions and role changes apply immediately). */

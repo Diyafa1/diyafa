@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { isActingAs } from "@/lib/act-as";
+import { stopActingAction } from "@/app/actions/act-as";
 import { demoMode } from "@/lib/demo-seed";
 import { demoVisitorId } from "@/lib/demo-track";
 import { DemoGate, DemoTracker } from "@/components/DemoGate";
@@ -37,6 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { t, locale } = await getT();
   const user = await getUser();
   const demo = demoMode();
+  const acting = await isActingAs();
   const visitor = demo ? await demoVisitorId() : null;
   return (
     <html lang={locale} dir={dirOf(locale)}>
@@ -49,6 +52,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <I18nProvider locale={locale}>
           {process.env.DEMO_MODE?.trim() === "1" && BRAND.id !== "diyafa" && (
             <div className="bg-brand px-4 py-1.5 text-center text-xs text-white">Site de démonstration — annonces et réservations fictives · <a href="/login" className="text-white underline">comptes de test</a></div>
+          )}
+          {user && acting && (
+            <form action={stopActingAction} className="flex flex-wrap items-center justify-center gap-3 bg-neutral-900 px-4 py-2 text-sm text-white">
+              <span>👤 Vous gérez le compte de <strong>{user.name}</strong></span>
+              <button className="rounded-[10px] bg-white px-3 py-1 font-medium text-neutral-900">← Revenir à mon compte admin</button>
+            </form>
           )}
           <Header user={user} t={t} locale={locale} />
           <main className="flex-1 pb-20 md:pb-0">{children}</main>

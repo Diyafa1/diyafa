@@ -48,6 +48,38 @@ export async function remindHostsNowAction() {
   redirect(`/admin/hosts?status=NOLISTING&reminded=${n}`);
 }
 
+/** The owner creates a host account for someone (already approved) with a password the owner chooses; the host can change it later in "Mon compte". */
+export async function createHostAccountAction(fd: FormData) {
+  const me = await allow("hosts");
+  const name = str(fd, "name").slice(0, 100);
+  const email = str(fd, "email").toLowerCase().slice(0, 150);
+  const whatsapp = str(fd, "whatsapp").slice(0, 30);
+  const displayName = str(fd, "displayName").slice(0, 100) || name;
+  const password = String(fd.get("password") ?? "");
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || whatsapp.replace(/\D/g, "").length < 8 || password.length < 6) redirect("/admin/hosts?created=form");
+  if (await db.user.findUnique({ where: { email } })) redirect("/admin/hosts?created=exists");
+  const { hashPassword } = await import("@/lib/auth");
+  const user = await db.user.create({
+    data: {
+      name, email, phone: whatsapp, role: "HOST", locale: "fr",
+      passwordHash: await hashPassword(password),
+      hostProfile: { create: { displayName, whatsapp, idNumber: "—", status: "APPROVED", verifiedAt: new Date(), reviewedBy: me.name, reviewedAt: new Date() } },
+    },
+  });
+  redirect(`/admin/hosts?created=ok&who=${encodeURIComponent(displayName)}&email=${encodeURIComponent(email)}&uid=${user.id}`);
+}
+
+/** "Manage this account": open the host's space as if you were the host (banner to come back). */
+export async function actAsHostAction(fd: FormData) {
+  const me = await allow("hosts");
+  const target = await db.user.findUnique({ where: { id: str(fd, "userId") } });
+  if (!target || target.role !== "HOST" || target.id === me.id) redirect("/admin/hosts");
+  console.log(`[act-as] ${me.email} manages the host account of ${target.email}`);
+  const { startActingAs } = await import("@/lib/act-as");
+  await startActingAs(target);
+  redirect("/host/listings");
+}
+
 export async function reviewListingAction(fd: FormData) {
   const me = await allow("listings");
   const started = new Date();
