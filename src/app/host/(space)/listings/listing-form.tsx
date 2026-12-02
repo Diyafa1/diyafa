@@ -1,6 +1,7 @@
 import type { Listing } from "@prisma/client";
 import { LISTING_TYPES } from "@/config/brand";
-import { COUNTRIES, cityName, countryName } from "@/lib/cities";
+import { BRAND } from "@/config/brand";
+import { CityScope, CountryCityFields, ByCity, OnlyHoly, ByCurrency, type CountryOption } from "@/components/ListingCity";
 import { SubmitButton } from "@/components/SubmitButton";
 import type { T, TKey } from "@/lib/i18n";
 import { AMENITIES } from "@/lib/amenities";
@@ -8,7 +9,15 @@ import { Field } from "@/components/ui";
 
 export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: FormData) => Promise<void> }) {
   const sar = (v: number | null | undefined) => (v ? String(v / 100) : "");
+  const L = t.locale;
+  const countries: CountryOption[] = BRAND.countries.map((c) => ({
+    code: c.code, flag: c.flag, name: c.name[L],
+    cities: c.cities.map((x) => ({ id: x.id, name: x.name[L], holy: x.refKind !== "center", currency: x.longTermCurrency })),
+  }));
+  // amenities that only make sense in Makkah / Madinah
+  const HOLY_ONLY = new Set(["haramView", "zamzam", "shuttle"]);
   return (
+    <CityScope countries={countries} initialCity={l?.city}>
     <form action={action} className="space-y-6">
       {l && <input type="hidden" name="id" value={l.id} />}
       <section className="card space-y-4 p-4">
@@ -29,15 +38,7 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
               </select>
             </Field>
           )}
-          <Field label={t("search.city")}>
-            <select name="city" className="input" defaultValue={l?.city ?? "MAKKAH"}>
-              {COUNTRIES.map((c) => (
-            <optgroup key={c.code} label={countryName(c.code, t.locale)}>
-              {c.cities.map((ci) => <option key={ci} value={ci}>{cityName(ci, t.locale)}</option>)}
-            </optgroup>
-          ))}
-            </select>
-          </Field>
+          <CountryCityFields countries={countries} initialCity={l?.city} labels={{ country: t("lf.country"), city: t("search.city"), choose: t("lf.chooseOption") }} />
         </div>
         <Field label={t("lf.title")}><input name="title" className="input" required minLength={3} maxLength={120} defaultValue={l?.title} /></Field>
         <Field label={t("lf.description")}><textarea name="description" className="input" rows={5} required minLength={10} defaultValue={l?.description} /></Field>
@@ -46,7 +47,7 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
           <Field label={`${t("lf.neighborhood")} (${t("common.optional")})`}><input name="neighborhood" className="input" defaultValue={l?.neighborhood ?? ""} /></Field>
         </div>
         <section className="space-y-3 rounded-[12px] border border-neutral-200 p-3">
-          <h3 className="text-sm font-semibold">{t("lf.locationTitle")}</h3>
+          <h3 className="text-sm font-semibold"><ByCity holy={t("lf.locationTitleHaram")} other={t("lf.locationTitleCenter")} /></h3>
           <div className="grid grid-cols-[1fr_auto] gap-2 sm:max-w-sm">
             <Field label={t("lf.distanceOnly")}>
               <input name="distanceValue" type="number" min={0} step="any" className="input" defaultValue={l ? (l.distanceToHaramM >= 1000 ? l.distanceToHaramM / 1000 : l.distanceToHaramM) : ""} />
@@ -75,12 +76,15 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
         <fieldset>
           <legend className="label">{t("lf.amenities")}</legend>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {AMENITIES.map((a) => (
-              <label key={a} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="amenities" value={a} defaultChecked={l?.amenities.includes(a)} className="accent-[#7A2E3A]" />
-                {t(`amenity.${a}` as TKey)}
-              </label>
-            ))}
+            {AMENITIES.map((a) => {
+              const box = (
+                <label key={a} className="flex items-center gap-2 text-sm">
+                  <input type="checkbox" name="amenities" value={a} defaultChecked={l?.amenities.includes(a)} className="accent-brand" />
+                  {t(`amenity.${a}` as TKey)}
+                </label>
+              );
+              return HOLY_ONLY.has(a) ? <OnlyHoly key={a}>{box}</OnlyHoly> : box;
+            })}
           </div>
         </fieldset>
         <Field label={`${t("lf.rules")} (${t("common.optional")})`}><textarea name="rules" className="input" rows={3} defaultValue={l?.rules ?? ""} /></Field>
@@ -90,8 +94,8 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
         <h2 className="text-lg">{t("lf.pricing")}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {(!l || l.type === "SHORT_STAY") && <Field label={t("lf.pricePerNight")} hint={!l ? t("type.SHORT_STAY") : undefined}><input name="pricePerNight" type="number" min={0} step="0.01" className="input" defaultValue={sar(l?.pricePerNight)} /></Field>}
-          {(!l || l.type === "LONG_TERM") && <Field label={t("lf.ownerPhone")} hint={t("lf.ownerPhoneHint")}><input name="ownerPhone" type="tel" dir="ltr" placeholder="+966 5x xxx xxxx" className="input" defaultValue={l?.ownerPhone ?? ""} /></Field>}
-          {(!l || l.type === "LONG_TERM") && <Field label={t("lf.pricePerYear")} hint={!l ? t("type.LONG_TERM") : undefined}><input name="pricePerYear" type="number" min={0} step="1" className="input" defaultValue={sar(l?.pricePerYear)} /></Field>}
+          {(!l || l.type === "LONG_TERM") && <Field label={t("lf.ownerPhone")} hint={t("lf.ownerPhoneHint")}><input name="ownerPhone" type="tel" dir="ltr" placeholder="+966… / +212…" className="input" defaultValue={l?.ownerPhone ?? ""} /></Field>}
+          {(!l || l.type === "LONG_TERM") && <Field label={<ByCurrency sar={t("lf.pricePerYearSAR")} other={t("lf.pricePerYearEUR")} />} hint={!l ? t("type.LONG_TERM") : undefined}><input name="pricePerYear" type="number" min={0} step="1" className="input" defaultValue={sar(l?.pricePerYear)} /></Field>}
           {(!l || l.type !== "LONG_TERM") && <Field label={t("lf.minNights")}><input name="minNights" type="number" min={1} className="input" defaultValue={l?.minNights ?? 1} /></Field>}
         </div>
         <div className="grid grid-cols-2 gap-4">
@@ -100,18 +104,18 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
         </div>
         {(!l || l.type === "LONG_TERM") && (
           <label className="flex items-start gap-2 text-sm">
-            <input type="checkbox" name="allowTwoPayments" defaultChecked={l?.allowTwoPayments} className="mt-1 accent-[#7A2E3A]" />
+            <input type="checkbox" name="allowTwoPayments" defaultChecked={l?.allowTwoPayments} className="mt-1 accent-brand" />
             <span>{t("lf.twoPayments")}{!l && <span className="block text-xs text-neutral-500">{t("type.LONG_TERM")}</span>}</span>
           </label>
         )}
         {(!l || l.type !== "LONG_TERM") && (
           <label className="flex items-start gap-2 text-sm">
-            <input type="checkbox" name="seasonalPricing" defaultChecked={l?.seasonalPricing} className="mt-1 accent-[#7A2E3A]" />
-            <span>{t("lf.seasonal")}<span className="block text-xs text-neutral-500">{t("lf.seasonalHint")}</span></span>
+            <input type="checkbox" name="seasonalPricing" defaultChecked={l?.seasonalPricing} className="mt-1 accent-brand" />
+            <span><ByCity holy={t("lf.seasonalHoly")} other={t("lf.seasonalOther")} /><span className="block text-xs text-neutral-500">{t("lf.seasonalHint")}</span></span>
           </label>
         )}
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" name="instantBook" defaultChecked={l?.instantBook} className="accent-[#7A2E3A]" />
+          <input type="checkbox" name="instantBook" defaultChecked={l?.instantBook} className="accent-brand" />
           {t("lf.instantBook")}
         </label>
         <fieldset>
@@ -119,7 +123,7 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
           <div className="space-y-2">
             {(["FLEXIBLE", "MODERATE", "STRICT"] as const).map((p) => (
               <label key={p} className="card flex cursor-pointer gap-2 p-3 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand-50">
-                <input type="radio" name="cancellationPolicy" value={p} defaultChecked={(l?.cancellationPolicy ?? "MODERATE") === p} className="accent-[#7A2E3A]" />
+                <input type="radio" name="cancellationPolicy" value={p} defaultChecked={(l?.cancellationPolicy ?? "MODERATE") === p} className="accent-brand" />
                 <span><strong>{t(`policy.${p}`)}</strong> — {t(`policy.${p}.desc`)}</span>
               </label>
             ))}
@@ -128,5 +132,6 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
       </section>
       <SubmitButton className="btn-primary w-full sm:w-auto">{t("lf.save")}</SubmitButton>
     </form>
+    </CityScope>
   );
 }
