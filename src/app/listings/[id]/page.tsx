@@ -95,6 +95,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
           )}
           <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-neutral-600">
             <span className="badge-brand">{t(`type.${l.type}`)}</span>
+            {l.type === "SHORT_STAY" && <span className="badge">{t(l.entirePlace ? "listing.entire" : "listing.privateRoom")}</span>}
             <span>{cityName(l.city, locale)}{l.neighborhood ? ` · ${l.neighborhood}` : ""}</span>
             {avg !== null && <span>★ {avg.toFixed(1)} ({l.reviews.length})</span>}
             <span className="text-neutral-400" dir="ltr">{listingRef(l.id)}</span>

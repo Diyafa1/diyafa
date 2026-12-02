@@ -1,7 +1,7 @@
 import type { Listing } from "@prisma/client";
 import { LISTING_TYPES } from "@/config/brand";
 import { BRAND } from "@/config/brand";
-import { CityScope, CountryCityFields, ByCity, OnlyHoly, ByCurrency, type CountryOption } from "@/components/ListingCity";
+import { CityScope, CountryCityFields, ByCity, OnlyHoly, ByCurrency, TypeScope, TypeSelect, OnlyTypes, type CountryOption } from "@/components/ListingCity";
 import { SubmitButton } from "@/components/SubmitButton";
 import type { T, TKey } from "@/lib/i18n";
 import { AMENITIES } from "@/lib/amenities";
@@ -18,26 +18,32 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
   const HOLY_ONLY = new Set(["haramView", "zamzam", "shuttle"]);
   return (
     <CityScope countries={countries} initialCity={l?.city}>
+    <TypeScope initial={l?.type ?? "SHORT_STAY"}>
     <form action={action} className="space-y-6">
       {l && <input type="hidden" name="id" value={l.id} />}
       <section className="card space-y-4 p-4">
         <h2 className="text-lg">{t("lf.basics")}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t("search.type")}>
-            <select name="type" className="input" defaultValue={l?.type ?? "SHORT_STAY"} disabled={!!l}>
-              {LISTING_TYPES.map((ty) => <option key={ty} value={ty}>{t(`type.${ty}`)}</option>)}
-            </select>
-            {l && <input type="hidden" name="type" value={l.type} />}
+            <TypeSelect locked={!!l} options={LISTING_TYPES.map((ty) => ({ value: ty, label: t(`type.${ty}`) }))} />
           </Field>
-          {(!l || l.type === "SHARED_BED") && (
-            <Field label={t("lf.bedGender")} hint={!l ? t("lf.bedGenderHint") : undefined}>
+          <OnlyTypes types={["SHORT_STAY"]}>
+            <Field label={t("lf.privacy")}>
+              <select name="privacy" className="input" defaultValue={l && !l.entirePlace ? "room" : "entire"}>
+                <option value="entire">{t("lf.privacy.entire")}</option>
+                <option value="room">{t("lf.privacy.room")}</option>
+              </select>
+            </Field>
+          </OnlyTypes>
+          <OnlyTypes types={["SHARED_BED"]}>
+            <Field label={t("lf.bedGender")} hint={t("lf.bedGenderHint")}>
               <select name="bedGender" className="input" defaultValue={l?.bedGender ?? ""}>
                 <option value="">—</option>
                 <option value="MALE">{t("gender.MALE")}</option>
                 <option value="FEMALE">{t("gender.FEMALE")}</option>
               </select>
             </Field>
-          )}
+          </OnlyTypes>
           <CountryCityFields countries={countries} initialCity={l?.city} labels={{ country: t("lf.country"), city: t("search.city"), choose: t("lf.chooseOption") }} />
         </div>
         <Field label={t("lf.title")}><input name="title" className="input" required minLength={3} maxLength={120} defaultValue={l?.title} /></Field>
@@ -93,27 +99,28 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
       <section className="card space-y-4 p-4">
         <h2 className="text-lg">{t("lf.pricing")}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          {(!l || l.type === "SHORT_STAY") && <Field label={t("lf.pricePerNight")} hint={!l ? t("type.SHORT_STAY") : undefined}><input name="pricePerNight" type="number" min={0} step="0.01" className="input" defaultValue={sar(l?.pricePerNight)} /></Field>}
-          {(!l || l.type === "LONG_TERM") && <Field label={t("lf.ownerPhone")} hint={t("lf.ownerPhoneHint")}><input name="ownerPhone" type="tel" dir="ltr" placeholder="+966… / +212…" className="input" defaultValue={l?.ownerPhone ?? ""} /></Field>}
-          {(!l || l.type === "LONG_TERM") && <Field label={<ByCurrency sar={t("lf.pricePerYearSAR")} other={t("lf.pricePerYearEUR")} />} hint={!l ? t("type.LONG_TERM") : undefined}><input name="pricePerYear" type="number" min={0} step="1" className="input" defaultValue={sar(l?.pricePerYear)} /></Field>}
-          {(!l || l.type !== "LONG_TERM") && <Field label={t("lf.minNights")}><input name="minNights" type="number" min={1} className="input" defaultValue={l?.minNights ?? 1} /></Field>}
+          <OnlyTypes types={["SHORT_STAY"]}><Field label={t("lf.pricePerNight")}><input name="pricePerNight" type="number" min={0} step="0.01" className="input" defaultValue={sar(l?.pricePerNight)} /></Field></OnlyTypes>
+          <OnlyTypes types={["SHARED_BED"]}><p className="text-sm text-neutral-600 sm:col-span-2">🛏️ {t("lf.bedPriceNext")}</p></OnlyTypes>
+          <OnlyTypes types={["LONG_TERM"]}><Field label={t("lf.ownerPhone")} hint={t("lf.ownerPhoneHint")}><input name="ownerPhone" type="tel" dir="ltr" placeholder="+966… / +212…" className="input" defaultValue={l?.ownerPhone ?? ""} /></Field></OnlyTypes>
+          <OnlyTypes types={["LONG_TERM"]}><Field label={<ByCurrency sar={t("lf.pricePerYearSAR")} other={t("lf.pricePerYearEUR")} />} ><input name="pricePerYear" type="number" min={0} step="1" className="input" defaultValue={sar(l?.pricePerYear)} /></Field></OnlyTypes>
+          <OnlyTypes types={["SHORT_STAY", "SHARED_BED"]}><Field label={t("lf.minNights")}><input name="minNights" type="number" min={1} className="input" defaultValue={l?.minNights ?? 1} /></Field></OnlyTypes>
         </div>
         <div className="grid grid-cols-2 gap-4">
           <Field label={t("lf.checkInTime")}><input name="checkInTime" type="time" className="input" defaultValue={l?.checkInTime ?? "15:00"} required /></Field>
           <Field label={t("lf.checkOutTime")}><input name="checkOutTime" type="time" className="input" defaultValue={l?.checkOutTime ?? "12:00"} required /></Field>
         </div>
-        {(!l || l.type === "LONG_TERM") && (
+        <OnlyTypes types={["LONG_TERM"]}>
           <label className="flex items-start gap-2 text-sm">
             <input type="checkbox" name="allowTwoPayments" defaultChecked={l?.allowTwoPayments} className="mt-1 accent-brand" />
-            <span>{t("lf.twoPayments")}{!l && <span className="block text-xs text-neutral-500">{t("type.LONG_TERM")}</span>}</span>
+            <span>{t("lf.twoPayments")}</span>
           </label>
-        )}
-        {(!l || l.type !== "LONG_TERM") && (
+        </OnlyTypes>
+        <OnlyTypes types={["SHORT_STAY", "SHARED_BED"]}>
           <label className="flex items-start gap-2 text-sm">
             <input type="checkbox" name="seasonalPricing" defaultChecked={l?.seasonalPricing} className="mt-1 accent-brand" />
             <span><ByCity holy={t("lf.seasonalHoly")} other={t("lf.seasonalOther")} /><span className="block text-xs text-neutral-500">{t("lf.seasonalHint")}</span></span>
           </label>
-        )}
+        </OnlyTypes>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="instantBook" defaultChecked={l?.instantBook} className="accent-brand" />
           {t("lf.instantBook")}
@@ -133,6 +140,7 @@ export function ListingForm({ t, l, action }: { t: T; l?: Listing; action: (fd: 
       {!l && <p className="text-sm text-neutral-600">📷 {t("lf.photosNext")}</p>}
       <SubmitButton className="btn-primary w-full sm:w-auto">{t("lf.save")}</SubmitButton>
     </form>
+    </TypeScope>
     </CityScope>
   );
 }

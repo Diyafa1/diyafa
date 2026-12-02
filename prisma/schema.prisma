@@ -161,6 +161,7 @@ model Listing {
   // Prices in cents (1 € = 100 cents)
   pricePerNight      Int?
   pricePerMonth      Int?
+  entirePlace        Boolean            @default(true) // short stays: true = the guests are alone; false = private room, other people live in the home
   pricePerYear       Int? // long-term rentals: yearly rent — SAR halalas in Makkah/Madinah, euro cents in Morocco; never paid online
   paused             Boolean            @default(false) // host paused the listing: hidden from search, cannot be booked
   allowTwoPayments   Boolean            @default(false) // long-term: rent can be paid in 2 instalments (every 6 months)

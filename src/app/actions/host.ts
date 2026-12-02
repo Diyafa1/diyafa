@@ -127,6 +127,7 @@ async function parseListingForm(fd: FormData) {
     checkInTime: z.string().refine(isTime),
     checkOutTime: z.string().refine(isTime),
     seasonalPricing: z.boolean(),
+    entirePlace: z.boolean(),
     bedGender: z.enum(["MALE", "FEMALE"]).nullable(),
     cancellationPolicy: z.enum(["FLEXIBLE", "MODERATE", "STRICT"]),
   });
@@ -158,6 +159,7 @@ async function parseListingForm(fd: FormData) {
     checkInTime: str(fd, "checkInTime") || "15:00",
     checkOutTime: str(fd, "checkOutTime") || "12:00",
     seasonalPricing: fd.get("seasonalPricing") === "on" && type !== "LONG_TERM",
+    entirePlace: type === "SHORT_STAY" ? str(fd, "privacy") !== "room" : true,
     bedGender: type === "SHARED_BED" && (str(fd, "bedGender") === "MALE" || str(fd, "bedGender") === "FEMALE") ? (str(fd, "bedGender") as Gender) : null,
     cancellationPolicy: (str(fd, "cancellationPolicy") || "MODERATE") as CancellationPolicy,
   });

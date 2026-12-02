@@ -67,3 +67,29 @@ export function ByCurrency({ sar, other }: { sar: React.ReactNode; other: React.
   const { city } = useContext(Ctx);
   return <>{city?.currency === "SAR" ? sar : other}</>;
 }
+
+// ---------- Listing type: the form only shows the fields of the chosen type ----------
+const TypeCtx = createContext<{ type: string; setType: (t: string) => void }>({ type: "SHORT_STAY", setType: () => {} });
+
+export function TypeScope({ initial, children }: { initial: string; children: React.ReactNode }) {
+  const [type, setType] = useState(initial);
+  return <TypeCtx.Provider value={{ type, setType }}>{children}</TypeCtx.Provider>;
+}
+
+export function TypeSelect({ options, locked }: { options: { value: string; label: string }[]; locked?: boolean }) {
+  const { type, setType } = useContext(TypeCtx);
+  return (
+    <>
+      <select className="input" value={type} disabled={locked} onChange={(e) => setType(e.target.value)} name={locked ? undefined : "type"}>
+        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
+      {locked && <input type="hidden" name="type" value={type} />}
+    </>
+  );
+}
+
+/** Rendered only for the listed types (e.g. bed gender only for shared beds, yearly rent only for long-term). */
+export function OnlyTypes({ types, children }: { types: string[]; children: React.ReactNode }) {
+  const { type } = useContext(TypeCtx);
+  return types.includes(type) ? <>{children}</> : null;
+}
