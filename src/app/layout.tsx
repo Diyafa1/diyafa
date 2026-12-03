@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: brandify(SEO.home[locale].description, locale),
     applicationName: BRAND.name.fr,
     manifest: "/manifest.webmanifest",
-    icons: { icon: `${BRAND.iconsDir}/icon-192.png`, apple: `${BRAND.iconsDir}/apple-touch-icon.png` },
+    icons: { icon: `${BRAND.iconsDir}/icon-192.png?v=2`, apple: `${BRAND.iconsDir}/apple-touch-icon.png?v=2` },
     appleWebApp: { capable: true, title: BRAND.name.fr, statusBarStyle: "default" },
     openGraph: { siteName: `${BRAND.name.fr} ${BRAND.name.ar}`, images: [{ url: `${BRAND.iconsDir}/og-${locale}.png`, width: 1200, height: 630 }] },
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION.trim() } } : {}),

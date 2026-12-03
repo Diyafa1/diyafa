@@ -16,14 +16,14 @@ export default function manifest(): MetadataRoute.Manifest {
     dir: "auto",
     categories: ["travel", "lifestyle"],
     icons: [
-      { src: `${BRAND.iconsDir}/icon-192.png`, sizes: "192x192", type: "image/png" },
-      { src: `${BRAND.iconsDir}/icon-512.png`, sizes: "512x512", type: "image/png" },
-      { src: `${BRAND.iconsDir}/icon-maskable-512.png`, sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: `${BRAND.iconsDir}/icon-192.png?v=2`, sizes: "192x192", type: "image/png" },
+      { src: `${BRAND.iconsDir}/icon-512.png?v=2`, sizes: "512x512", type: "image/png" },
+      { src: `${BRAND.iconsDir}/icon-maskable-512.png?v=2`, sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Makkah", url: "/makkah", icons: [{ src: `${BRAND.iconsDir}/icon-192.png`, sizes: "192x192" }] },
-      { name: "Madinah", url: "/madinah", icons: [{ src: `${BRAND.iconsDir}/icon-192.png`, sizes: "192x192" }] },
-      { name: "Mes voyages · Trips", url: "/trips", icons: [{ src: `${BRAND.iconsDir}/icon-192.png`, sizes: "192x192" }] },
+      { name: "Makkah", url: "/makkah", icons: [{ src: `${BRAND.iconsDir}/icon-192.png?v=2`, sizes: "192x192" }] },
+      { name: "Madinah", url: "/madinah", icons: [{ src: `${BRAND.iconsDir}/icon-192.png?v=2`, sizes: "192x192" }] },
+      { name: "Mes voyages · Trips", url: "/trips", icons: [{ src: `${BRAND.iconsDir}/icon-192.png?v=2`, sizes: "192x192" }] },
     ],
   };
 }
