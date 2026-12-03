@@ -13,6 +13,11 @@ export const diyafa: BrandConfig = {
   locales: ["fr", "en", "ar"],
   features: { sharedBeds: true, longTerm: true, islamicReminders: true },
   iconsDir: "/icons",
+  texts: {
+    fr: { "home.title": "Votre logement vérifié, réservé en toute confiance" },
+    en: { "home.title": "Your verified stay, booked with confidence" },
+    ar: { "home.title": "سكنك الموثّق، تحجزه بكل ثقة" },
+  },
   countries: [
     {
       code: "SA",

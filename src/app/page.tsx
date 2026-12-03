@@ -44,13 +44,15 @@ export default async function Home() {
       <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />
       <section className="border-b border-neutral-100 bg-white">
         <div className="container-page py-10 md:py-16">
-          <h1 className="max-w-2xl text-3xl leading-tight md:text-5xl">{t("home.title")}</h1>
-          <p className="mt-3 max-w-xl text-neutral-600">{t("home.subtitle")}</p>
-          <div className="mt-6">
-            <CityPicker />
+          <div className="frame-brand inline-block max-w-3xl">
+            <h1 className="text-3xl leading-tight text-brand-dark md:text-5xl">{t("home.title")}</h1>
           </div>
-          <div className="mt-6">
-            <SearchForm t={t} />
+          <p className="mt-4 max-w-xl text-neutral-600">{t("home.subtitle")}</p>
+          <div className="frame-brand mt-6">
+            <CityPicker />
+            <div className="mt-5">
+              <SearchForm t={t} />
+            </div>
           </div>
         </div>
       </section>
@@ -58,10 +60,10 @@ export default async function Home() {
       <section className="container-page py-10">
         <div className="mb-6 grid gap-3 sm:grid-cols-3">
           {LISTING_TYPES.map((ty) => (
-            <div key={ty} className="card p-4 hover:border-brand">
+            <div key={ty} className="frame-brand transition-colors hover:bg-brand-100">
               <Link href={`/search?type=${ty}`} className="block text-neutral-900 no-underline">
                 <div className="font-medium">{t(`type.${ty}`)}</div>
-                <div className="text-sm text-neutral-500">{t(`type.${ty}.desc`)}</div>
+                <div className="text-sm text-neutral-600">{t(`type.${ty}.desc`)}</div>
               </Link>
               {ty === "SHARED_BED" && (
                 <div className="mt-3 flex gap-2">
