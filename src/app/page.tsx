@@ -83,8 +83,8 @@ export default async function Home() {
 
       <section className="container-page pb-6">
         <div className="card grid gap-6 p-6 md:grid-cols-2">
-          <div>
-            <h2 className="mb-3 text-xl">{t("home.whyTitle")}</h2>
+          <div className="frame-brand">
+            <h2 className="mb-3 text-xl text-brand-dark">{t("home.whyTitle")}</h2>
             <ul className="space-y-2 text-sm text-neutral-700">
               {(["home.why1", "home.why2", "home.why3"] as const).map((k) => (
                 <li key={k} className="flex gap-2"><span className="text-brand">✓</span>{t(k)}</li>
