@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: "10mb" } },
   images: { unoptimized: true },
+  // /maquette reads this file at runtime: ship it with the function
+  outputFileTracingIncludes: { "/maquette": ["./src/content/maquette.html"] },
   async headers() {
     return [
       {

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Choix des couleurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a client picks a colour for their own rental site
+   IDEA a colour sample book: the real site, repainted live in each candidate colour
+   PICTURE the home page of the platform in a browser frame, plus phone icon and booking card
+   COLOUR neutral chrome (white / near-black) so only the candidate colour speaks
+   TYPE Readex Pro (the platform's own face)
+   LAYOUT swatches across the top, site preview full width, details beside it on wide screens; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--panel:light-dark(#fff,#1c1c1c);--ink:light-dark(#171717,#ededed);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e2e2df,#2e2e2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:600}
+.lead{color:var(--mute);margin:0;max-width:62ch}
+.top{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.namebox{display:flex;gap:10px;flex-wrap:wrap}
+.namebox label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+.namebox input{font:16px "Readex Pro",sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:210px}
+.namebox input#letter{width:64px;text-align:center}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.sw button{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;min-height:44px}
+.sw button:hover{border-color:var(--mute)}
+.sw button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip{width:34px;height:34px;border-radius:9px;flex:none;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.chip i:first-child{grid-row:span 2}
+.sw b{display:block;font-weight:500;font-size:15px;line-height:1.2}
+.sw small{color:var(--mute);font-size:13px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+.frame{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden;color:#171717}
+.bar{background:#efefed;display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #e3e3e0}
+.bar i{width:10px;height:10px;border-radius:50%;background:#d3d3cf}
+.url{flex:1;background:#fff;border-radius:7px;font-size:13px;color:#666;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---- the client site, driven by --b, --bd, --b50, --b100 ---- */
+.site{--b:#7a2e3a;--bd:#5f2330;--b50:#f8f0f2;--b100:#efdde1;transition:none}
+.s-head{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid #eee;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:18px}
+.sq{width:34px;height:34px;border-radius:10px;background:var(--b);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.nav{display:flex;gap:16px;align-items:center;font-size:14px;color:#444;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:9px 15px;font-size:14px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.bp{background:var(--b);color:#fff}
+.bp:hover{background:var(--bd)}
+.bs{background:#fff;color:var(--b);border-color:var(--b)}
+.hero{padding:34px 22px 28px;border-bottom:1px solid #f1f1f1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h2{font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:600}
+.hero p{color:#555;margin:10px 0 18px}
+.cities{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.city{border:1px solid #ddd;border-radius:999px;padding:5px 12px;font-size:13px;color:#333;background:#fff}
+.city.on{background:var(--b);border-color:var(--b);color:#fff}
+.search{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;border:1px solid #e5e5e5;border-radius:14px;padding:8px}
+.f{font-size:12px;color:#777;padding:4px 8px;border-radius:10px}
+.f b{display:block;color:#171717;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f.on{background:var(--b50);box-shadow:inset 0 0 0 1px var(--b100)}
+.scene{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--b50)}
+.scene svg{width:100%;height:100%;display:block}
+.body{padding:24px 22px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.card{border:1px solid #e7e7e7;border-radius:12px;padding:14px;background:#fff}
+.card.hl{border-color:var(--b)}
+.card b{font-weight:500;display:block}
+.card span{font-size:13px;color:#777}
+.mini{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.mini .btn{padding:4px 10px;font-size:12px}
+h3{font-size:19px;margin:0 0 14px;font-weight:600}
+.list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ph{aspect-ratio:1/1;border-radius:12px;overflow:hidden;position:relative}
+.ph svg{width:100%;height:100%;display:block}
+.tag{position:absolute;top:8px;left:8px;background:var(--b50);color:var(--b);font-size:12px;font-weight:500;border-radius:999px;padding:2px 9px}
+.heart{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--b);font-size:14px}
+.li h4{margin:8px 0 0;font-size:15px;font-weight:500;line-height:1.3}
+.li p{margin:2px 0 0;font-size:13px;color:#777}
+.li .pr{color:#171717;font-size:14px}
+.li .pr b{color:var(--b);font-weight:600}
+.cta{margin:24px 22px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;border:1px solid #eee;border-radius:12px;padding:18px}
+.cta ul{margin:0;padding:0;list-style:none;font-size:14px;color:#444}
+.cta li{display:flex;gap:8px;margin:5px 0}
+.cta li::before{content:"✓";color:var(--b)}
+.cta .host{background:var(--b50);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;justify-content:center;font-weight:500}
+.foot{background:var(--bd);color:#fff;padding:14px 22px;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.side{display:grid;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.box h5{margin:0 0 10px;font-size:15px;font-weight:600}
+.icons{display:flex;gap:14px;align-items:flex-end}
+.app{width:76px;height:76px;border-radius:20px;background:var(--b);color:#fff;display:grid;place-items:center;font-size:38px;font-weight:700}
+.app.sm{width:46px;height:46px;border-radius:12px;font-size:22px}
+.book{background:#fff;color:#171717;border-radius:12px;border:1px solid #e5e5e5;padding:14px;font-size:14px}
+.book .row{display:flex;justify-content:space-between;padding:4px 0}
+.book .tot{border-top:1px solid #eee;margin-top:6px;padding-top:8px;font-weight:600}
+.book .note{background:var(--b50);color:var(--bd);border:1px solid var(--b100);border-radius:10px;padding:8px 10px;font-size:13px;margin:10px 0}
+.book .btn{width:100%;margin-top:6px}
+.tok{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tok div{border-radius:8px;height:42px;border:1px solid var(--line)}
+.tok small{display:block;font-size:12px;color:var(--mute);margin-top:3px;white-space:nowrap}
+.compare{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cmp{all:unset;cursor:pointer;background:#fff;color:#171717;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cmp .hd{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #eee;font-weight:600;font-size:14px}
+.cmp .hd .sq{width:26px;height:26px;font-size:14px;border-radius:8px}
+.cmp .bd{padding:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--b50)}
+.cmp .bd .btn{padding:6px 12px;font-size:13px}
+.cmp .nm{padding:8px 12px;font-size:13px;color:#555;display:flex;justify-content:space-between}
+h2.sec{font-size:22px;margin:0 0 4px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;margin:0}
+.chosen{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:15px}
+.linkbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.linkbox code{font-size:13px;overflow-wrap:anywhere;flex:1;color:var(--ink)}
+.linkbox button{font:500 14px "Readex Pro",sans-serif;padding:8px 14px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:40px}
+.linkbox .ok{color:var(--mute);font-size:13px}
+.chosen .dot{width:18px;height:18px;border-radius:50%}
+@media(max-width:1100px){.stage{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+@media(max-width:860px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}.scene{aspect-ratio:16/7}}
+@media(max-width:900px){.sw,.compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.search .btn{grid-column:span 2}.types{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}.nav .hide{display:none}.namebox input{width:100%}.namebox label:first-child{flex:1}}
+</style>
+
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Choisissez la couleur de votre site</h1>
+      <p class="lead">Cliquez sur une couleur : tout le site se repeint en direct. Tapez votre nom pour le voir dans le logo. Villes, annonces et prix sont des exemples.</p>
+    </div>
+    <div class="namebox">
+      <label>Nom de la marque<input id="name" value="Votre marque" maxlength="24" autocomplete="off"></label>
+      <label>Lettre du logo<input id="letter" value="V" maxlength="2" autocomplete="off"></label>
+    </div>
+  </div>
+  <div class="sw" id="sw" role="group" aria-label="Couleurs proposées"></div>
+  <div class="chosen" id="chosen"></div>
+  <div class="linkbox"><span>Lien à envoyer à ce client :</span><code id="link"></code><button type="button" id="copy">Copier le lien</button><span id="copied" class="ok"></span></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap stage">
+  <div class="frame site" id="site">
+    <div class="bar"><i></i><i></i><i></i><div class="url" id="url">www.votremarque.com</div></div>
+    <div class="s-head">
+      <div class="logo"><span class="sq" data-letter>V</span><span data-name>Votre marque</span></div>
+      <div class="nav"><span class="hide">Devenir hôte</span><span class="hide">Mes voyages</span><span>FR · EN · ع</span><span class="btn bp">Connexion</span></div>
+    </div>
+    <div class="hero">
+      <div>
+        <h2>Votre logement idéal, où que vous alliez</h2>
+        <p>Appartements, villas, riads et chambres chez des hôtes vérifiés.</p>
+        <div class="cities"><span class="city on">Marrakech</span><span class="city">Casablanca</span><span class="city">Agadir</span><span class="city">Tunis</span><span class="city">Dubaï</span></div>
+        <div class="search">
+          <div class="f on">Destination<b>Marrakech</b></div>
+          <div class="f">Arrivée<b>12 mars</b></div>
+          <div class="f">Voyageurs<b>2 adultes</b></div>
+          <span class="btn bp">Rechercher</span>
+        </div>
+      </div>
+      <div class="scene" id="scene"></div>
+    </div>
+    <div class="body">
+      <div class="types">
+        <div class="card hl"><b>Logement entier</b><span>Appartement, villa ou riad rien que pour vous</span></div>
+        <div class="card"><b>Chambre privée</b><span>Votre chambre, chez un hôte vérifié</span></div>
+        <div class="card"><b>Lit en appartement partagé</b><span>Hommes ou femmes uniquement</span><div class="mini"><span class="btn bs">Hommes</span><span class="btn bs">Femmes</span></div></div>
+      </div>
+      <h3>Logements à la une</h3>
+      <div class="list" id="list"></div>
+    </div>
+    <div class="cta">
+      <div><h3 style="margin-bottom:8px">Pourquoi <span data-name>Votre marque</span> ?</h3><ul><li>Hôtes et logements vérifiés</li><li>Paiement sécurisé en ligne</li><li>Assistance WhatsApp 7j/7</li></ul></div>
+      <div class="host">Vous avez un logement à louer ?<span class="btn bp">Publier mon annonce</span></div>
+    </div>
+    <div class="foot"><span>© 2026 <span data-name>Votre marque</span></span><span>Aide · Conditions · Confidentialité</span></div>
+  </div>
+
+  <div class="side">
+    <div class="box"><h5>Icône de l'application</h5>
+      <div class="icons"><div class="app site" data-letter>V</div><div class="app sm site" data-letter>V</div></div>
+    </div>
+    <div class="box"><h5>Réservation</h5>
+      <div class="book site">
+        <div class="row"><span>520 MAD × 4 nuits</span><span>2 080 MAD</span></div>
+        <div class="row"><span>Frais de service</span><span>156 MAD</span></div>
+        <div class="row tot"><span>Total</span><span>2 236 MAD</span></div>
+        <div class="note">Annulation gratuite jusqu'au 5 mars.</div>
+        <span class="btn bp">Réserver</span>
+        <span class="btn bs">Contacter l'hôte</span>
+      </div>
+    </div>
+    <div class="box"><h5>Les 4 teintes utilisées</h5><div class="tok" id="tok"></div></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2 class="sec">Toutes les couleurs côte à côte</h2>
+  <p class="sub">Pour comparer d'un coup d'œil. Cliquez sur une carte pour l'appliquer au site.</p>
+  <div class="compare" id="compare"></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2 class="sec">Pour l'installation</h2>
+  <p class="sub">Valeurs à reporter dans la configuration de la marque une fois la couleur choisie.</p>
+  <pre id="code"></pre>
+</div></div>
+
+<script>
+{
+const P=[
+ {id:"bordeaux",n:"Bordeaux",d:"Chaleureux, accueil",b:"#7a2e3a",bd:"#5f2330",b50:"#f8f0f2",b100:"#efdde1"},
+ {id:"terracotta",n:"Terracotta",d:"Maroc, terre, riads",b:"#b5532e",bd:"#8f3f22",b50:"#fbf1ec",b100:"#f3ddd2"},
+ {id:"emeraude",n:"Émeraude",d:"Frais, confiance",b:"#0f7a5a",bd:"#0b5c44",b50:"#ecf7f2",b100:"#d1ece0"},
+ {id:"petrole",n:"Bleu pétrole",d:"Mer, calme",b:"#0e6e7a",bd:"#0a5560",b50:"#eaf6f7",b100:"#cde8eb"},
+ {id:"nuit",n:"Bleu nuit",d:"Sérieux, premium",b:"#1f3a68",bd:"#162b4e",b50:"#eef2f8",b100:"#d6e0ef"},
+ {id:"majorelle",n:"Majorelle",d:"Vif, moderne",b:"#2346c8",bd:"#1a35a0",b50:"#eef1fc",b100:"#d8dff7"},
+ {id:"prune",n:"Prune",d:"Élégant, discret",b:"#5b2a6e",bd:"#45204f",b50:"#f5eef8",b100:"#e6d7ee"},
+ {id:"sable",n:"Sable doré",d:"Luxe, désert",b:"#8a5d0a",bd:"#6b4807",b50:"#fbf5e9",b100:"#f2e4c4"}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cur="bordeaux";
+try{const s=localStorage.getItem("maquette-color");if(P.some(p=>p.id===s))cur=s}catch(e){}
+
+/* illustrated scenes: arches, domes, palm, sea — tinted by the brand colour */
+const sceneSVG=k=>{
+ const sky=["var(--b50)","#fdf6ee","#eef6f8","var(--b100)"][k%4];
+ const shapes=[
+  `<rect x="0" y="210" width="400" height="90" fill="var(--b100)"/><path d="M60 300V150a50 50 0 0 1 100 0v150z" fill="var(--b)"/><path d="M80 300V160a30 30 0 0 1 60 0v140z" fill="${sky}"/><rect x="190" y="110" width="150" height="190" fill="var(--bd)"/><path d="M215 300v-70a25 25 0 0 1 50 0v70zM285 210v-40a12 12 0 0 1 24 0v40z" fill="var(--b50)"/><circle cx="330" cy="60" r="26" fill="#f4c26b"/>`,
+  `<rect x="0" y="200" width="400" height="100" fill="#cfe6ea"/><rect x="0" y="240" width="400" height="60" fill="#f1e2c4"/><path d="M90 240c4-60 10-100 30-130" stroke="var(--bd)" stroke-width="9" fill="none"/><path d="M120 110c-30-10-60 5-70 20 25-8 45-6 70-20zm0 0c25-20 55-15 70 0-25-3-45 0-70 0zm0 0c-10 25-5 45 5 60-12-25-10-40-5-60z" fill="var(--b)"/><rect x="220" y="150" width="130" height="90" fill="#fff"/><rect x="220" y="140" width="130" height="14" fill="var(--b)"/><rect x="240" y="175" width="26" height="30" fill="var(--b100)"/><rect x="300" y="175" width="26" height="30" fill="var(--b100)"/>`,
+  `<rect x="0" y="230" width="400" height="70" fill="var(--b100)"/><path d="M110 230v-90h180v90z" fill="#fff"/><path d="M200 70c-50 0-70 40-70 70h140c0-30-20-70-70-70z" fill="var(--b)"/><rect x="196" y="40" width="8" height="34" fill="var(--bd)"/><path d="M170 230v-50a30 30 0 0 1 60 0v50z" fill="var(--bd)"/><rect x="40" y="120" width="34" height="110" fill="var(--b)"/><path d="M40 120l17-30 17 30z" fill="var(--bd)"/>`,
+  `<rect x="0" y="0" width="400" height="300" fill="var(--b100)"/><rect x="40" y="70" width="320" height="230" fill="#fff"/><rect x="70" y="100" width="120" height="90" fill="var(--b50)"/><rect x="210" y="100" width="120" height="90" fill="var(--b50)"/><rect x="70" y="220" width="260" height="40" rx="8" fill="var(--b)"/><rect x="90" y="208" width="60" height="22" rx="6" fill="var(--bd)"/><rect x="250" y="208" width="60" height="22" rx="6" fill="var(--bd)"/><circle cx="130" cy="130" r="14" fill="#f4c26b"/>`
+ ][k%4];
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${sky}"/>${shapes}</svg>`;
+};
+$("#scene").innerHTML=sceneSVG(0);
+const L=[
+ {t:"Riad avec patio et piscine",c:"Marrakech · Médina",p:"850",tag:"Coup de cœur"},
+ {t:"Appartement vue mer",c:"Agadir · Marina",p:"520",tag:"Nouveau"},
+ {t:"Villa familiale 4 chambres",c:"Casablanca · Anfa",p:"1 400",tag:""},
+ {t:"Chambre privée lumineuse",c:"Tunis · La Marsa",p:"260",tag:""}
+];
+$("#list").innerHTML=L.map((l,i)=>`<div class="li"><div class="ph">${sceneSVG(i+1)}${l.tag?`<span class="tag">${l.tag}</span>`:""}<span class="heart">♥</span></div><h4>${l.t}</h4><p>${l.c} · ★ 4,${9-i}</p><p class="pr"><b>${l.p} MAD</b> / nuit</p></div>`).join("");
+
+$("#sw").innerHTML=P.map(p=>`<button type="button" data-id="${p.id}" aria-pressed="false"><span class="chip"><i style="background:${p.b}"></i><i style="background:${p.bd}"></i><i style="background:${p.b100}"></i></span><span><b>${p.n}</b><small>${p.d}</small></span></button>`).join("");
+
+const drawCompare=()=>{
+ const nm=esc($("#name").value.trim()||"Votre marque"),lt=esc($("#letter").value.trim()||"V");
+ $("#compare").innerHTML=P.map(p=>`<button type="button" class="cmp site" data-id="${p.id}" style="--b:${p.b};--bd:${p.bd};--b50:${p.b50};--b100:${p.b100}"><div class="hd"><span class="sq">${lt}</span>${nm}</div><div class="bd"><span class="btn bp">Réserver</span><span class="btn bs">Contacter</span></div><div class="nm"><span>${p.n}</span><span>${p.b}</span></div></button>`).join("");
+};
+
+const apply=id=>{
+ cur=id;const p=P.find(x=>x.id===id);
+ $$(".site").forEach(el=>{if(el.closest("#compare"))return;el.style.setProperty("--b",p.b);el.style.setProperty("--bd",p.bd);el.style.setProperty("--b50",p.b50);el.style.setProperty("--b100",p.b100)});
+ $$("#sw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+ $("#tok").innerHTML=[["Principale",p.b],["Foncée",p.bd],["Très claire",p.b50],["Claire",p.b100]].map(([n,c])=>`<span><div style="background:${c}"></div><small>${n}</small><small>${c}</small></span>`).join("");
+ $("#chosen").innerHTML=`<span class="dot" style="background:${p.b}"></span><span>Couleur affichée : <b>${p.n}</b> (${p.b}). Dites-nous simplement ce nom pour valider.</span>`;
+ code();
+ try{localStorage.setItem("maquette-color",id)}catch(e){}
+};
+const code=()=>{
+ const p=P.find(x=>x.id===cur),nm=$("#name").value.trim()||"Votre marque",lt=$("#letter").value.trim()||"V";
+ $("#code").textContent=`name: { fr: "${nm}", en: "${nm}", ar: "${nm}" },\nlogoLetter: "${lt}",\ncolors: { brand: "${p.b}", brandDark: "${p.bd}", brand50: "${p.b50}", brand100: "${p.b100}" }, // ${p.n}`;
+};
+const rename=()=>{
+ const nm=$("#name").value.trim()||"Votre marque",lt=$("#letter").value.trim()||nm[0].toUpperCase();
+ $$("[data-name]").forEach(e=>e.textContent=nm);$$("[data-letter]").forEach(e=>e.textContent=lt);
+ const base=nm.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+ $("#url").textContent="www."+(base.replace(/[^a-z0-9]/g,"")||"votremarque")+".com";
+ const slug=base.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const real=slug&&nm!=="Votre marque";
+ try{history.replaceState(null,"",real?"#"+slug:location.pathname+location.search)}catch(e){}
+ $("#link").textContent=ART+(real?"#"+slug:"");
+ try{localStorage.setItem("maquette-name",nm)}catch(e){}
+ document.title=real?nm+" — Choix des couleurs":"Choix des couleurs";
+ drawCompare();code();
+};
+const ART=location.origin+location.pathname;
+$("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#link").textContent);$("#copied").textContent="Copié"}catch(e){$("#copied").textContent="Sélectionnez le lien et copiez-le à la main"}});
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!/^[a-z0-9-]+$/i.test(h))return false;$("#name").value=h.split("-").filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");$("#letter").value=$("#name").value[0];delete $("#letter").dataset.touched;return true};
+if(!fromHash()){try{const s=localStorage.getItem("maquette-name");if(s){$("#name").value=s;$("#letter").value=s[0].toUpperCase()}}catch(e){}}
+window.addEventListener("hashchange",()=>{if(fromHash())rename()});
+$("#name").addEventListener("input",()=>{const n=$("#name").value.trim();if(n&&!$("#letter").dataset.touched)$("#letter").value=n[0].toUpperCase();rename()});
+$("#letter").addEventListener("input",()=>{$("#letter").dataset.touched="1";rename()});
+$("#sw").addEventListener("click",e=>{const b=e.target.closest("button");if(b)apply(b.dataset.id)});
+$("#compare").addEventListener("click",e=>{const b=e.target.closest("button");if(b){apply(b.dataset.id);$("#site").scrollIntoView({behavior:"smooth",block:"start"})}});
+drawCompare();apply(cur);rename();
+}
+</script>
+</body>
+</html>

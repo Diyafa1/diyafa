@@ -283,3 +283,7 @@ Priorités, dans l'ordre :
 - **Formulaire hôte** : pays puis ville (`ListingCity.tsx`), textes Haram / Zamzam / vue Haram / navette / riyals uniquement pour Makkah-Médine.
 - **Comptes gérés par l'admin** : Admin → Hôtes → « Créer un compte hôte » (l'admin choisit le mot de passe, l'hôte le change dans Mon compte) ; bouton « Gérer ce compte » = ouvrir l'espace hôte à sa place (`lib/act-as.ts`, cookie `diyafa_act_as`, bandeau « Revenir à mon compte admin »).
 - Formulaire annonce selon le type : séjour court = logement entier / chambre privée (`entirePlace`) + prix par nuit ; lit partagé = hommes/femmes + prix par lit ; longue durée = loyer annuel, WhatsApp propriétaire, 2 paiements.
+
+## Maquette couleurs pour prospects (séance 7)
+- Page **/maquette** (site de démo uniquement, 404 ailleurs) : le site repeint en direct dans 8 couleurs, nom du client dans le lien : `https://demotestimmo.vercel.app/maquette#nom-du-client` (tirets à la place des espaces). Bloc « Lien à envoyer à ce client » + config `colors` prête à copier dans `src/config/brands/<id>.ts`.
+- Fichiers : `src/content/maquette.html` (page autonome) + `src/app/maquette/route.ts`. Non indexée (noindex).
