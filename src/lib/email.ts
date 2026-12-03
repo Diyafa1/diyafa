@@ -46,10 +46,10 @@ function brandHtml(html: string) {
   if (BRAND.id === "diyafa") return html;
   const c = BRAND.colors;
   return brandify(html, /lang="ar"/.test(html) ? "ar" : "fr")
-    .replace(/#7a2e3a/gi, c.brand)
-    .replace(/#5f2330/gi, c.brandDark)
-    .replace(/#f8f0f2/gi, c.brand50)
-    .replace(/#f3dfe3|#ecd9dd/gi, c.brand100)
+    .replace(/#0f7a5a/gi, c.brand)
+    .replace(/#0b5c44/gi, c.brandDark)
+    .replace(/#ecf7f2/gi, c.brand50)
+    .replace(/#d1ece0/gi, c.brand100)
     .replace(/AL-DIYAFA/g, BRAND.name.fr.toUpperCase())
     .replace(/>ض</g, `>${BRAND.logoLetter}<`);
 }

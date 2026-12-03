@@ -18,7 +18,7 @@ export type EmailContent = {
   footerNote?: string;
 };
 
-const BRAND = "#7A2E3A";
+const BRAND = "#0F7A5A";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const appUrl = () => (process.env.APP_URL || "http://localhost:3000").replace(/\/+$/, "");
 export const absoluteUrl = (u: string | null | undefined) => (!u ? null : /^https?:\/\//.test(u) ? u : `${appUrl()}${u.startsWith("/") ? "" : "/"}${u}`);
@@ -79,7 +79,7 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
               : ""
           }
           ${c.rows?.length ? `<tr><td style="padding:16px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rowsHtml(c.rows)}</table></td></tr>` : ""}
-          ${c.highlight?.length ? `<tr><td style="padding:16px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f0f2;border-radius:12px;padding:6px 16px;">${rowsHtml(c.highlight, true)}</table></td></tr>` : ""}
+          ${c.highlight?.length ? `<tr><td style="padding:16px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ecf7f2;border-radius:12px;padding:6px 16px;">${rowsHtml(c.highlight, true)}</table></td></tr>` : ""}
           ${(c.paragraphs ?? []).map((p) => p.startsWith("# ")
             ? `<tr><td style="padding:22px 28px 0;text-align:${align};font-size:16px;font-weight:600;color:${BRAND};">${esc(p.slice(2))}</td></tr>`
             : `<tr><td style="padding:12px 28px 0;text-align:${align};font-size:14px;line-height:1.6;color:#404040;">${esc(p).replace(/\n/g, "<br>")}</td></tr>`).join("")}

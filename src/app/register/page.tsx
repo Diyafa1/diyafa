@@ -31,7 +31,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
           <div className="grid grid-cols-2 gap-2">
             {(["guest", "host"] as const).map((v) => (
               <label key={v} className="card flex cursor-pointer items-center gap-2 p-3 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand-50">
-                <input type="radio" name="intent" value={v} defaultChecked={(sp.as ?? "guest") === v} className="accent-[#7A2E3A]" />
+                <input type="radio" name="intent" value={v} defaultChecked={(sp.as ?? "guest") === v} className="accent-brand" />
                 {t(v === "guest" ? "auth.asGuest" : "auth.asHost")}
               </label>
             ))}

@@ -29,7 +29,7 @@ export default async function AdminStaff({ searchParams }: { searchParams: Promi
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {PERMISSIONS.map((p) => (
               <label key={p} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="perm" value={p} defaultChecked={u.permissions.includes(p)} className="accent-[#7A2E3A]" />
+                <input type="checkbox" name="perm" value={p} defaultChecked={u.permissions.includes(p)} className="accent-brand" />
                 {t(`perm.${p}` as TKey)}
               </label>
             ))}

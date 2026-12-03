@@ -6,7 +6,7 @@ export const diyafa: BrandConfig = {
   name: { fr: "Al-Diyafa", en: "Al-Diyafa", ar: "الضيافة" },
   logoLetter: "ض",
   tagline: { fr: "L'hospitalité, où que vous alliez", en: "Hospitality, wherever you go", ar: "كرم الضيافة أينما ذهبت" },
-  colors: { brand: "#7a2e3a", brandDark: "#5f2330", brand50: "#f8f0f2", brand100: "#efdde1" },
+  colors: { brand: "#0f7a5a", brandDark: "#0b5c44", brand50: "#ecf7f2", brand100: "#d1ece0" },
   siteUrl: "https://www.al-diyafa.com",
   emailFrom: "Al-Diyafa <contact@al-diyafa.com>",
   whatsapp: "+32465994502",

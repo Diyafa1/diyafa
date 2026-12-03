@@ -29,7 +29,7 @@ export function MapView({ center, haramLabel, points, height = 420, zoom = 15 }:
       for (const p of points) {
         const icon = L.divIcon({
           className: "",
-          html: `<div style="background:#7A2E3A;color:#fff;border-radius:12px;padding:4px 8px;font:600 12px 'Readex Pro Variable',sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.3)">${p.label.replace(/</g, "&lt;")}</div>`,
+          html: `<div style="background:var(--color-brand);color:#fff;border-radius:12px;padding:4px 8px;font:600 12px 'Readex Pro Variable',sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.3)">${p.label.replace(/</g, "&lt;")}</div>`,
           iconAnchor: [24, 14],
         });
         const m = L.marker([p.lat, p.lng], { icon }).addTo(map);

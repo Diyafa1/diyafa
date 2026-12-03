@@ -49,7 +49,7 @@ export default async function ResetPage({ searchParams }: { searchParams: Promis
               <tbody>
                 {listings.map((l) => (
                   <tr key={l.id}>
-                    <td><input type="checkbox" name="ids" value={l.id} className="accent-[#7A2E3A]" /></td>
+                    <td><input type="checkbox" name="ids" value={l.id} className="accent-brand" /></td>
                     <td><div className="font-medium">{l.title}</div><div className="text-xs text-neutral-500">{t(`type.${l.type}`)} · {formatListingPrice(l, displayPrice(l), locale)} · {l._count.photos} photo(s)</div></td>
                     <td><div>{l.host.name}</div><div className="text-xs text-neutral-500" dir="ltr">{l.host.email}</div></td>
                     <td>{fmtDay(l.createdAt, locale)}</td>
@@ -59,7 +59,7 @@ export default async function ResetPage({ searchParams }: { searchParams: Promis
               </tbody>
             </table>
           </div>
-          <label className="flex items-center gap-2 text-sm font-medium text-brand"><input type="checkbox" name="all" className="accent-[#7A2E3A]" />Supprimer TOUTES les annonces ({listings.length})</label>
+          <label className="flex items-center gap-2 text-sm font-medium text-brand"><input type="checkbox" name="all" className="accent-brand" />Supprimer TOUTES les annonces ({listings.length})</label>
           <div className="flex flex-wrap items-end gap-2">
             <label className="block"><span className="label">Tapez SUPPRIMER</span><input name="confirm" required className="input w-48" autoComplete="off" /></label>
             <button className="btn-primary">Supprimer les annonces cochées</button>

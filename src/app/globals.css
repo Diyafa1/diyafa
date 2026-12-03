@@ -2,10 +2,10 @@
 
 @theme {
   --font-sans: "Readex Pro Variable", "Readex Pro", system-ui, sans-serif;
-  --color-brand: #7a2e3a;
-  --color-brand-dark: #5f2330;
-  --color-brand-50: #f8f0f2;
-  --color-brand-100: #efdde1;
+  --color-brand: #0f7a5a;
+  --color-brand-dark: #0b5c44;
+  --color-brand-50: #ecf7f2;
+  --color-brand-100: #d1ece0;
   --radius-brand: 12px;
 }
 

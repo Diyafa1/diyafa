@@ -212,7 +212,7 @@ const GENERIC_HOST: Record<Lang, Mail> = {
 };
 const HAS_HOLY_CITIES = BRAND.countries.some((c) => c.cities.some((x) => x.refKind !== "center"));
 
-const BRAND_COLOR = "#7A2E3A";
+const BRAND_COLOR = "#0F7A5A";
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Branded welcome e-mail: burgundy header, numbered steps, commission box, rules with burgundy bullets, signature. */
@@ -254,7 +254,7 @@ export function renderWelcome(m: Mail, locale: Lang, name: string, url: string):
         .join("")}</table></td></tr>`;
     } else if (/20\s?%/.test(section) && /100/.test(p)) {
       // commission: example in a light burgundy box
-      html += `<tr><td style="padding:12px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f0f2;border-radius:14px;border:1px solid #ecd9dd;"><tr><td style="padding:16px 18px;font-size:14px;line-height:1.6;color:#404040;text-align:${align};font-family:${font};">${esc(p).replace(/(\d+\s?€)/g, '<strong style="color:' + BRAND_COLOR + ';font-size:16px;">$1</strong>')}</td></tr></table></td></tr>`;
+      html += `<tr><td style="padding:12px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ecf7f2;border-radius:14px;border:1px solid #d1ece0;"><tr><td style="padding:16px 18px;font-size:14px;line-height:1.6;color:#404040;text-align:${align};font-family:${font};">${esc(p).replace(/(\d+\s?€)/g, '<strong style="color:' + BRAND_COLOR + ';font-size:16px;">$1</strong>')}</td></tr></table></td></tr>`;
     } else {
       html += `<tr><td style="padding:12px 32px 0;font-size:15px;line-height:1.65;color:#404040;text-align:${align};font-family:${font};">${esc(p).replace(/\n/g, "<br>")}</td></tr>`;
     }
@@ -265,14 +265,14 @@ export function renderWelcome(m: Mail, locale: Lang, name: string, url: string):
 <html lang="${locale}" dir="${dir}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><title>${esc(m.subject)}</title></head>
-<body style="margin:0;padding:0;background:#f4f1f2;font-family:${font};">
+<body style="margin:0;padding:0;background:#f1f5f3;font-family:${font};">
 <span style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(m.paragraphs[0].slice(0, 120))}</span>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1f2;padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f3;padding:24px 12px;">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #ebe3e5;" dir="${dir}">
   <tr><td style="background:${BRAND_COLOR};padding:34px 32px 30px;text-align:center;">
     <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td style="background:#ffffff;border-radius:16px;width:60px;height:60px;text-align:center;vertical-align:middle;color:${BRAND_COLOR};font-size:34px;font-weight:700;line-height:60px;font-family:${font};">ض</td></tr></table>
-    <div style="margin-top:12px;font-size:15px;letter-spacing:1px;color:#f3dfe3;font-family:${font};">AL-DIYAFA · الضيافة</div>
+    <div style="margin-top:12px;font-size:15px;letter-spacing:1px;color:#d1ece0;font-family:${font};">AL-DIYAFA · الضيافة</div>
     <h1 style="margin:16px 0 0;font-size:24px;line-height:1.4;color:#ffffff;font-weight:600;font-family:${font};">${esc(title)}</h1>
     <div style="margin-top:8px;font-size:22px;">🤍</div>
   </td></tr>

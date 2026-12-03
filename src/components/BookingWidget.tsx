@@ -110,7 +110,7 @@ export function BookingWidget(props: {
               return (
                 <label key={b.id} className={`flex items-center justify-between gap-2 rounded-[12px] border px-3 py-2 text-sm ${bedId === b.id ? "border-brand bg-brand-50" : "border-neutral-200"} ${taken ? "opacity-50" : "cursor-pointer"}`}>
                   <span className="flex items-center gap-2">
-                    <input type="radio" name="bedId" value={b.id} disabled={taken} checked={bedId === b.id} onChange={() => setBedId(b.id)} className="accent-[#7A2E3A]" />
+                    <input type="radio" name="bedId" value={b.id} disabled={taken} checked={bedId === b.id} onChange={() => setBedId(b.id)} className="accent-brand" />
                     <span>{b.roomName} · {b.label}</span>
                   </span>
                   <span className="text-neutral-700">{taken ? t("listing.bedTaken") : formatMoney(b.pricePerNight, locale)}</span>
