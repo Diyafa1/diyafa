@@ -265,9 +265,9 @@ export function renderWelcome(m: Mail, locale: Lang, name: string, url: string):
 <html lang="${locale}" dir="${dir}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><title>${esc(m.subject)}</title></head>
-<body style="margin:0;padding:0;background:#f1f5f3;font-family:${font};">
+<body style="margin:0;padding:0;background:#f4f4f4;font-family:${font};">
 <span style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(m.paragraphs[0].slice(0, 120))}</span>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f3;padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:24px 12px;">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #ebe3e5;" dir="${dir}">
   <tr><td style="background:${BRAND_COLOR};padding:34px 32px 30px;text-align:center;">

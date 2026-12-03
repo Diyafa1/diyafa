@@ -292,3 +292,4 @@ Priorités, dans l'ordre :
 - Menu du haut (ordinateur) : chaque lien dans son cadre émeraude (`.btn-frame`). Barre du bas sur mobile inchangée.
 - Bas de page (toutes les pages) : chaque lien (villes, Aide, Contact, Conditions, Confidentialité) dans son cadre émeraude.
 - Maquette /maquette : Émeraude retirée du catalogue (réservée à Al-Diyafa). 16 couleurs : Bordeaux, Rouge grenade, Framboise, Terracotta, Safran, Sable doré, Moka, Vert olive, Bleu pétrole, Bleu azur, Majorelle, Bleu nuit, Indigo, Lavande, Prune, Anthracite (toutes lisibles en texte blanc, contraste ≥ 5:1).
+- Chaque marque a son favicon (suppression de `src/app/icon.png` commun) et ses couleurs toujours injectées dans le layout ; /maquette envoyée sans cache.
