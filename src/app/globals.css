@@ -44,5 +44,6 @@
   .alert { @apply rounded-[12px] border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-700; }
   /* Emerald frame (brand colour) around a highlighted text or block */
   .frame-brand { @apply rounded-[14px] border-2 border-brand bg-brand-50 p-4 md:p-5; }
+  .btn-frame { @apply btn border-2 border-brand bg-brand-50 px-3 py-1.5 text-brand-dark hover:bg-brand-100; }
   .alert-brand { @apply rounded-[12px] border border-brand-100 bg-brand-50 px-4 py-3 text-sm text-brand-dark; }
 }

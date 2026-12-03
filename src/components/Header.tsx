@@ -12,14 +12,14 @@ export function Header({ user, t, locale }: { user: User | null; t: T; locale: L
         <Link href="/" className="no-underline">
           <Logo name={t("app.name")} />
         </Link>
-        <nav className="hidden items-center gap-1 text-sm md:flex">
-          <Link href="/search" className="btn-ghost no-underline">{t("nav.search")}</Link>
-          {user && <Link href="/trips" className="btn-ghost no-underline">{t("nav.trips")}</Link>}
-          {user && <Link href="/favorites" className="btn-ghost no-underline">{t("nav.favorites")}</Link>}
-          {user && <Link href="/messages" className="btn-ghost no-underline">{t("nav.messages")}</Link>}
-          {user?.role === "HOST" && <Link href="/host" className="btn-ghost no-underline">{t("nav.host")}</Link>}
-          {(user?.role === "ADMIN" || user?.role === "STAFF") && <Link href="/admin" className="btn-ghost no-underline">{t("nav.admin")}</Link>}
-          {user?.role === "GUEST" && <Link href="/host/onboarding" className="btn-ghost no-underline">{t("nav.becomeHost")}</Link>}
+        <nav className="hidden items-center gap-2 text-sm md:flex">
+          <Link href="/search" className="btn-frame no-underline">{t("nav.search")}</Link>
+          {user && <Link href="/trips" className="btn-frame no-underline">{t("nav.trips")}</Link>}
+          {user && <Link href="/favorites" className="btn-frame no-underline">{t("nav.favorites")}</Link>}
+          {user && <Link href="/messages" className="btn-frame no-underline">{t("nav.messages")}</Link>}
+          {user?.role === "HOST" && <Link href="/host" className="btn-frame no-underline">{t("nav.host")}</Link>}
+          {(user?.role === "ADMIN" || user?.role === "STAFF") && <Link href="/admin" className="btn-frame no-underline">{t("nav.admin")}</Link>}
+          {user?.role === "GUEST" && <Link href="/host/onboarding" className="btn-frame no-underline">{t("nav.becomeHost")}</Link>}
         </nav>
         <div className="flex items-center gap-2">
           <LanguageSwitcher locale={locale} label={t("nav.language")} />
